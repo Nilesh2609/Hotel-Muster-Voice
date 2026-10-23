@@ -235,7 +235,7 @@ lib/
 ## Roadmap
 
 - [ ] 0. Retell agent set up in the dashboard and text-tested (manual, see build plan)
-- [ ] 1. Initialize + deploy (Next.js, Tailwind, shadcn, Convex, Vercel)
+- [x] 1. Initialize + deploy (Next.js, Tailwind, shadcn, Convex, Vercel)
 - [ ] 2. Convex schema + functions (requests, calls, secret guard, clear test data)
 - [ ] 3. `create_request` function endpoint + connect it in Retell
 - [ ] 4. Call webhook + connect it in Retell
@@ -250,3 +250,6 @@ lib/
 - 2026-10-23: Web calls only. No phone number, no transfer, no outbound. Inbound intents: FAQ, room request, change/cancel request, callback (urgent flag).
 - 2026-10-23: Table reservations dropped from the prototype. Callers asking for a table get a callback request.
 - 2026-10-23: No auth in the prototype because it holds test data only. Add Clerk before any real guest data.
+- 2026-10-23: Task 1 built in a Claude Code cloud session; Nilesh runs nothing locally. No `npx convex dev`: Vercel's build (`npx convex deploy`, set in `vercel.json`) pushes Convex functions to the production deployment, and Convex checks run in the Convex dashboard against production (test data only).
+- 2026-10-23: shadcn/ui uses the "new-york" style (Tailwind v4, neutral) because `ui.shadcn.com` is blocked in the cloud environment; installed with the shadcn CLI from the official registry sources on GitHub. Components import `cn` from the `cn` package.
+- 2026-10-23: Convex deploy key for Vercel has only `deployment:deploy`.
