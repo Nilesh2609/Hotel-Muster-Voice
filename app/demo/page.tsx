@@ -6,10 +6,10 @@ export default function DemoPage() {
       <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
         {copy.demo.title}
       </h1>
-      <p className="mt-3 text-base text-neutral-600 dark:text-neutral-400">
+      <p className="mt-3 text-base text-muted-foreground">
         {copy.demo.intro}
       </p>
-      <p className="mt-8 text-sm text-neutral-500">{copy.placeholder}</p>
+      <p className="mt-8 text-sm text-muted-foreground">{copy.placeholder}</p>
     </main>
   );
 }
