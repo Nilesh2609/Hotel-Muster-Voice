@@ -1,0 +1,252 @@
+# CLAUDE.md: Rennschuh Voice (AI phone receptionist prototype)
+
+This file is the source of truth for **how** we build. `PRD.md` is the source of truth for **what** we build (features, acceptance criteria). Read both fully before doing anything.
+When a task is done, update the **Roadmap** checkboxes at the bottom.
+
+---
+
+## 1. What we're building
+
+A **prototype** of an inbound AI phone receptionist for Hotel Rennschuh (Göttingen). It will be demoed to the owner on **Mon 23 Nov 2026**.
+
+- The voice agent itself runs on **Retell AI** and is configured in the Retell dashboard, **not in this code**.
+- Callers talk to it through a **web call in the browser** (no phone number).
+- This app does four things:
+  1. Demo page with a big "Call the hotel" button (web call)
+  2. An endpoint the agent calls to **save requests** (custom function `create_request`)
+  3. A webhook that **logs calls** (duration, summary)
+  4. A **live requests board**, plus a "free minutes used" meter
+- **Budget: €0.** Retell $10 signup credit (no card), Convex free tier, Vercel Hobby. Never add anything that costs money.
+- **Prototype only:** the only callers are Nilesh's own test calls. No real guest data.
+- Agent languages: German + English. App UI copy lives in `lib/copy.ts` so it can be switched to German before the demo.
+- Builder: Nilesh (product designer, intermediate coder). Explain non-obvious choices in 1–2 lines.
+
+### In scope
+1. `/`: web call page
+2. `/api/retell/function`: `create_request` custom function endpoint
+3. `/api/retell/webhook`: call event log
+4. `/requests`: live board + minutes meter; `/demo`: call + board side by side
+
+### Out of scope (do NOT build unless asked)
+Table reservations (a caller who wants a table gets a callback request instead), phone numbers, call transfer, outbound calls, live availability or PMS integration, payments, login/auth, email/SMS notifications, ElevenLabs integration, i18n framework.
+
+---
+
+## 2. Stack
+
+- **Next.js** (App Router, TypeScript, no `src/` dir, import alias `@/*`)
+- **Tailwind CSS** + **shadcn/ui**
+- **Convex** (database, realtime)
+- **Vercel** Hobby (hosting; the public URL Retell calls)
+- `retell-sdk`: server only, for signature verification (added in Task 3)
+- `retell-client-js-sdk` **v3** (`RetellClient`): browser web calls (added in Task 5)
+
+Don't add other dependencies without asking first and saying why.
+
+---
+
+## 3. How it fits together
+
+```
+Browser (/ or /demo)
+  └─ RetellClient.createWebCall({ agent_id })  ──►  Retell (speech-to-text + LLM + voice)
+                                                      │
+          create_request (custom function, POST) ◄────┤
+          /api/retell/function  (Vercel, Node)        │
+            verify X-Retell-Signature                 │
+            validate args                             │
+            fetchMutation(requests.saveFromAgent) ──► Convex
+                                                      │
+          call events (POST) ◄────────────────────────┘
+          /api/retell/webhook
+            verify signature
+            fetchMutation(calls.upsertFromWebhook) ──► Convex
+
+/requests board ◄── useQuery (realtime) ── Convex
+```
+
+**Swap-ability:** all Retell-specific code lives in `app/api/retell/*`, `lib/retell/*` and `components/CallButton.tsx`. Moving to ElevenLabs later should only replace those files. The Convex schema stays.
+
+---
+
+## 4. Core rules (never break these)
+
+1. **Retell API key is server-only** (`RETELL_API_KEY`). The browser only gets the domain-restricted **public key** and the agent ID.
+2. **Verify every Retell request** with the `X-Retell-Signature` header against the **raw request body** before parsing or writing anything. Invalid → HTTP 401, nothing stored. Dev-only exception: if `NODE_ENV === "development"` **and** `RETELL_SKIP_VERIFY === "true"`, skip verification so we can test with curl. Never in production.
+3. **Convex writes from the agent go through Next.js only.** Convex functions are public by default, so `saveFromAgent` and `upsertFromWebhook` take a `serverSecret` argument checked against the Convex env var `CONVEX_SERVER_SECRET`. Never send that secret to the browser. (One exception: `requests.setStatus`, used by the board, is public because it's test data only.)
+4. **Idempotent writes.** Retell retries a failed function call up to 2 times. Requests are deduplicated by `dedupeKey`; calls are upserted by `callId`.
+5. **Answer the agent fast and in a fixed JSON shape** (the agent's prompt depends on it):
+   - `{ "status": "saved", "reference": "R-4821" }`
+   - `{ "status": "missing_fields", "fields": ["phone"] }`
+   - `{ "status": "error" }`
+   Always HTTP 200 for these three (so the agent can react). Never leak stack traces.
+6. **Validate agent arguments server-side.** The LLM can make mistakes: required fields per type, dates `YYYY-MM-DD`, times `HH:mm`, departure after arrival, phone = `+` and digits, 6–20 chars.
+7. **Times:** store UTC ms, display `Europe/Berlin` with `Intl.DateTimeFormat`. No manual offset maths. Dates as `dd.MM.yyyy` with weekday, times `HH:mm`.
+8. **Data minimisation:** store only the schema fields. Test data only. `admin.clearTestData` (internal) wipes everything after the demo.
+9. **Mobile-first and accessible:** min 44px tap targets, labels on all inputs, visible focus, status never by colour alone.
+10. All UI strings in `lib/copy.ts`.
+
+---
+
+## 5. Data model (Convex)
+
+```ts
+requests: {
+  callId: string
+  dedupeKey: string            // `${callId}:${type}:${phone}:${arrivalDate ?? ""}`
+  reference: string            // "R-" + 4 digits, unique
+  type: "room_booking" | "change_cancel" | "callback"
+  guestName: string
+  phone: string
+  language: "de" | "en"
+  summary: string              // one sentence in German, for staff
+  urgent: boolean
+  status: "new" | "done"
+  createdAt: number            // UTC ms
+  email?: string
+  arrivalDate?: string         // YYYY-MM-DD
+  departureDate?: string
+  nights?: number
+  guests?: number
+  roomType?: string
+  bookingName?: string
+  changeDetails?: string
+  topic?: string
+  preferredTime?: string
+  notes?: string
+}
+// indexes: by_dedupeKey [dedupeKey], by_reference [reference], by_createdAt [createdAt], by_status_createdAt [status, createdAt]
+
+calls: {
+  callId: string
+  status: "started" | "ended" | "analyzed"
+  startedAt?: number
+  endedAt?: number
+  durationMs?: number
+  disconnectionReason?: string
+  transcript?: string
+  summary?: string
+  updatedAt: number
+}
+// index: by_callId [callId], by_updatedAt [updatedAt]
+```
+
+---
+
+## 6. Routes
+
+| Route | Who | Purpose |
+|---|---|---|
+| `/` | demo | "Call Hotel Rennschuh" web call |
+| `/demo` | demo | Call button + live requests side by side (desktop), stacked (mobile) |
+| `/requests` | demo | Live requests board + calls list + free-minutes meter |
+| `/api/retell/function` | Retell only | `create_request` custom function |
+| `/api/retell/webhook` | Retell only | Call events (`call_started`, `call_ended`, `call_analyzed`) |
+
+---
+
+## 7. Folder structure
+
+```
+app/
+  layout.tsx
+  page.tsx                    # call page
+  demo/page.tsx
+  requests/page.tsx
+  api/retell/function/route.ts
+  api/retell/webhook/route.ts
+components/
+  ConvexClientProvider.tsx
+  CallButton.tsx              # Retell browser SDK lives here only
+  RequestsBoard.tsx
+  RequestCard.tsx
+  MinutesMeter.tsx
+  ui/                         # shadcn
+convex/
+  schema.ts
+  lib/secret.ts
+  requests.ts
+  calls.ts
+  admin.ts
+lib/
+  copy.ts
+  time.ts
+  retell/verify.ts
+  retell/requestArgs.ts
+```
+
+---
+
+## 8. Environment variables
+
+| Name | Where | Notes |
+|---|---|---|
+| `NEXT_PUBLIC_CONVEX_URL` | `.env.local`, Vercel | Created by `npx convex dev` |
+| `CONVEX_DEPLOY_KEY` | Vercel only | Production deploy key from the Convex dashboard |
+| `CONVEX_SERVER_SECRET` | `.env.local`, Vercel, **and** Convex env (`npx convex env set`) | Random, e.g. `openssl rand -hex 32` |
+| `RETELL_API_KEY` | `.env.local`, Vercel | Server only. Never `NEXT_PUBLIC_` |
+| `NEXT_PUBLIC_RETELL_PUBLIC_KEY` | `.env.local`, Vercel | Retell public key, domain-restricted |
+| `NEXT_PUBLIC_RETELL_AGENT_ID` | `.env.local`, Vercel | The DE/EN agent |
+| `NEXT_PUBLIC_RETELL_AGENT_ID_EN` | optional | Only if we fall back to a separate English agent |
+| `RETELL_SKIP_VERIFY` | `.env.local` only | `true` only for local curl tests |
+
+---
+
+## 9. How to work with me
+
+- **One task at a time.** Don't start the next roadmap item unless I ask.
+- Before writing code: list the files you'll create or change, then do it.
+- After a task: tell me exactly what to run and what to check. Then update the roadmap.
+- If a step needs me (Convex login, Vercel import, Retell dashboard, keys): **stop and tell me what to do or paste.** Never guess keys or fake env values.
+- **Every Retell voice test costs free credit.** Never ask me to make a voice call when a curl or text test would do. Keep voice tests under 1 minute.
+- If something conflicts with this file, ask before deviating.
+- Never commit secrets. `.env.local` stays in `.gitignore`.
+
+---
+
+## 10. TASK 1: Initialize and deploy (do this now)
+
+**Goal:** a deployed Next.js + Tailwind + shadcn + Convex app with placeholder pages, so Retell has a public HTTPS URL to call.
+
+**Steps**
+1. Scaffold Next.js in the current folder, non-interactively:
+   `npx create-next-app@latest . --ts --tailwind --eslint --app --no-src-dir --import-alias "@/*" --use-npm`
+   If it refuses because the folder isn't empty, scaffold into `./tmp-app`, move everything up, delete `tmp-app`, and keep CLAUDE.md untouched.
+2. `npx shadcn@latest init -d`, then add: `button card badge table tabs progress separator sonner`.
+3. `npm install convex`.
+4. **Stop and ask me to run `npx convex dev`** in a separate terminal. Wait until I confirm.
+5. Create `components/ConvexClientProvider.tsx`, wrap `app/layout.tsx` with it, add `<Toaster />`.
+6. Create `lib/copy.ts` (all UI strings, English for now) and `lib/time.ts` (Berlin formatting helpers: date with weekday, `HH:mm`, duration `3m 12s`).
+7. Placeholder pages: `/` ("Hotel Rennschuh: AI receptionist prototype"), `/demo`, `/requests`. Mobile-first container.
+8. Metadata: title "Rennschuh Voice", mobile viewport.
+9. Make sure `.env.local` is in `.gitignore`.
+10. `README.md`: what it is (1 line), local setup (`npm install`, `npx convex dev`, `npm run dev`), env vars table from section 8, Vercel build command `npx convex deploy --cmd 'npm run build'`.
+11. `git init`, first commit: `chore: initialize Next.js + Tailwind + shadcn + Convex`.
+
+**Acceptance criteria**
+- `npm run dev` and `npm run build` succeed with no TypeScript errors.
+- The three placeholder pages load on localhost.
+- No secrets committed.
+
+**Then tell me:** the exact steps to push to GitHub, import to Vercel, set `CONVEX_DEPLOY_KEY`, and check the live `*.vercel.app` URL.
+
+---
+
+## Roadmap
+
+- [ ] 0. Retell agent set up in the dashboard and text-tested (manual, see build plan)
+- [ ] 1. Initialize + deploy (Next.js, Tailwind, shadcn, Convex, Vercel)
+- [ ] 2. Convex schema + functions (requests, calls, secret guard, clear test data)
+- [ ] 3. `create_request` function endpoint + connect it in Retell
+- [ ] 4. Call webhook + connect it in Retell
+- [ ] 5. Web call page (`/`)
+- [ ] 6. Requests board, minutes meter, `/demo` split view
+- [ ] 7. Voice test script, 10 calls (manual)
+- [ ] 8. Demo rehearsal + 23 Nov demo (manual)
+
+## Decision log
+
+- 2026-10-23: Prototype on Retell AI (€0 via $10 signup credit, no card) for the 23 Nov owner demo. ElevenLabs/ElevenAgents only after sign-off, based on budget.
+- 2026-10-23: Web calls only. No phone number, no transfer, no outbound. Inbound intents: FAQ, room request, change/cancel request, callback (urgent flag).
+- 2026-10-23: Table reservations dropped from the prototype. Callers asking for a table get a callback request.
+- 2026-10-23: No auth in the prototype because it holds test data only. Add Clerk before any real guest data.
