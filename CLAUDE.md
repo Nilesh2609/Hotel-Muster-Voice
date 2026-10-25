@@ -195,6 +195,7 @@ lib/
 ## 9. How to work with me
 
 - **One task at a time.** Don't start the next roadmap item unless I ask.
+- **I'm a designer, not a developer.** Do all technical work and testing yourself. Only ask me for simple click-and-paste steps in a website (dashboards, keys, a quick look at a page), in plain language, one short numbered list at a time. No terminal commands, JSON or code for me.
 - Before writing code: list the files you'll create or change, then do it.
 - After a task: tell me exactly what to run and what to check. Then update the roadmap.
 - If a step needs me (Convex login, Vercel import, Retell dashboard, keys): **stop and tell me what to do or paste.** Never guess keys or fake env values.
@@ -236,7 +237,7 @@ lib/
 
 - [ ] 0. Retell agent set up in the dashboard and text-tested (manual, see build plan)
 - [x] 1. Initialize + deploy (Next.js, Tailwind, shadcn, Convex, Vercel)
-- [ ] 2. Convex schema + functions (requests, calls, secret guard, clear test data)
+- [x] 2. Convex schema + functions (requests, calls, secret guard, clear test data)
 - [ ] 3. `create_request` function endpoint + connect it in Retell
 - [ ] 4. Call webhook + connect it in Retell
 - [ ] 5. Web call page (`/`)
@@ -253,3 +254,4 @@ lib/
 - 2026-10-23: Task 1 built in a Claude Code cloud session; Nilesh runs nothing locally. No `npx convex dev`: Vercel's build (`npx convex deploy`, set in `vercel.json`) pushes Convex functions to the production deployment, and Convex checks run in the Convex dashboard against production (test data only).
 - 2026-10-23: shadcn/ui uses the "new-york" style (Tailwind v4, neutral) because `ui.shadcn.com` is blocked in the cloud environment; installed with the shadcn CLI from the official registry sources on GitHub. Components import `cn` from the `cn` package.
 - 2026-10-23: Convex deploy key for Vercel has only `deployment:deploy`.
+- 2026-10-25: Task 2 verified with convex-test (outside the repo, no new dependencies) instead of manual dashboard checks. `convex/_generated` is generated offline (`npx convex codegen --system-udfs`) and committed.
