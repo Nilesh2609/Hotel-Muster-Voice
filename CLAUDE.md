@@ -235,7 +235,7 @@ lib/
 
 ## Roadmap
 
-- [ ] 0. Retell agent set up in the dashboard and text-tested (manual, see build plan)
+- [x] 0. Retell agent set up in the dashboard and text-tested (manual, see build plan)
 - [x] 1. Initialize + deploy (Next.js, Tailwind, shadcn, Convex, Vercel)
 - [x] 2. Convex schema + functions (requests, calls, secret guard, clear test data)
 - [x] 3. `create_request` function endpoint + connect it in Retell
@@ -258,3 +258,4 @@ lib/
 - 2026-10-26: Task 3 code done and tested (production build, Retell-signed requests, stand-in Convex). Phone numbers starting with a single `0` are treated as German (`+49`). No `runtime` export in routes: Cache Components only allows the default Node runtime. Still to do: connect `create_request` in the Retell agent once the agent is set up.
 - 2026-10-26: First Retell text test returned 401: `RETELL_API_KEY` in Vercel must be the Retell API key with the **webhook** badge (Retell signs function calls and webhooks with that key).
 - 2026-10-26: Task 3 verified end to end: Retell text test saved a request (R-2485) through Vercel into Convex. The second 401 was a misnamed Vercel variable (`Retell_API_Key`); env var names are case-sensitive and must match section 8 exactly.
+- 2026-10-26: Retell agent "Rennschuh Rezeption" set up, text-tested (AI disclosure, check-in/parking, no price, English switch, save) and published as v1. Knowledge base drafted from rennschuh.de (`knowledge-base.md`, no room prices); verify with the manager before the demo.
