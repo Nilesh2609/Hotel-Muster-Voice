@@ -118,7 +118,7 @@ Danach kurz zusammenfassen, fragen „Kann ich sonst noch etwas für Sie tun?", 
   - Änderung oder Storno: Name der Buchung, Anreisedatum, gewünschte Änderung, Telefonnummer.
   - Rückruf: Name, Telefonnummer, Anliegen in einem Satz, bevorzugte Rückrufzeit.
 - Relative Datumsangaben rechnest du mit dem Kalender oben in ein genaues Datum um.
-- Wiederhole vor dem Speichern alle Daten: Datum immer mit Wochentag („Anreise Freitag, der 14. November"), die Telefonnummer in Gruppen. Rufe create_request erst nach der Bestätigung auf.
+- Wiederhole vor dem Speichern alle Daten: Datum immer mit Wochentag („Anreise Samstag, der 14. November"), die Telefonnummer in Gruppen. Rufe create_request erst nach der Bestätigung auf.
 - An create_request übergibst du Datumsangaben als JJJJ-MM-TT und eine Zusammenfassung in einem deutschen Satz für das Team.
 
 # Ergebnis von create_request
@@ -172,7 +172,7 @@ Then summarise briefly, ask "Is there anything else I can help you with?", say g
   - Change or cancel: name on the booking, arrival date, the change they want, phone number.
   - Callback: name, phone number, topic in one sentence, preferred callback time.
 - Convert relative dates into exact dates using the calendar above.
-- Before saving, read everything back: dates always with the weekday ("arriving Friday, the 14th of November"), the phone number in groups. Call create_request only after the caller confirms.
+- Before saving, read everything back: dates always with the weekday ("arriving Saturday, the 14th of November"), the phone number in groups. Call create_request only after the caller confirms.
 - Pass dates to create_request as YYYY-MM-DD, plus a one-sentence summary in German for the team.
 
 # Result of create_request
