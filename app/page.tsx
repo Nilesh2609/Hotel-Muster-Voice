@@ -1,15 +1,28 @@
-import { CallButton } from "@/components/CallButton";
+import { CallsList } from "@/components/CallsList";
+import { DashboardNav } from "@/components/DashboardNav";
+import { MinutesMeter } from "@/components/MinutesMeter";
+import { RequestsBoard } from "@/components/RequestsBoard";
+import { StatsBar } from "@/components/StatsBar";
 import { copy } from "@/lib/copy";
 
-export default function Home() {
+export default function DashboardPage() {
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-10">
-      <header className="mb-10 text-center">
-        <p className="text-sm text-muted-foreground">{copy.home.location}</p>
-        <h1 className="mt-1 text-3xl font-semibold tracking-tight">{copy.hotelName}</h1>
-        <p className="mt-3 text-base text-muted-foreground">{copy.home.intro}</p>
-      </header>
-      <CallButton />
-    </main>
+    <>
+      <DashboardNav />
+      <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6 sm:py-8">
+        <header>
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{copy.dashboard.title}</h1>
+          <p className="mt-1 text-muted-foreground">{copy.dashboard.intro}</p>
+        </header>
+        <StatsBar />
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+          <RequestsBoard />
+          <aside className="space-y-6">
+            <MinutesMeter />
+            <CallsList />
+          </aside>
+        </div>
+      </main>
+    </>
   );
 }

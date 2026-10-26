@@ -30,15 +30,85 @@ export const copy = {
     failed: "The call couldn't connect. Please check your internet connection and try again.",
   },
 
+  nav: {
+    label: "Main",
+    dashboard: "Dashboard",
+    call: "Call",
+    demo: "Live demo",
+  },
+
+  dashboard: {
+    title: "Reception dashboard",
+    intro: "Everything the AI receptionist handled, live. Test data only.",
+  },
+
+  stats: {
+    open: "Open requests",
+    urgent: "Urgent",
+    callsToday: "Calls today",
+    minutes: "Minutes used",
+  },
+
   demo: {
     title: "Live demo",
-    intro: "Make a call on the left and watch the request appear on the right.",
+    intro: "Call on the left and watch the request appear on the right.",
+    steps: [
+      "Tap the call button and allow the microphone.",
+      "Ask for a room, for example next weekend for two people.",
+      "Confirm the details: the request appears on the board within seconds.",
+    ],
   },
 
-  requests: {
+  board: {
     title: "Requests",
-    intro: "Requests captured by the AI receptionist appear here in real time.",
+    tabs: { new: "New", done: "Done", all: "All" },
+    empty: "No requests yet. Make a test call.",
+    loading: "Loading requests…",
   },
 
-  placeholder: "Coming soon.",
+  request: {
+    // German labels: the staff board stays German even while the UI is English.
+    types: {
+      room_booking: "Zimmeranfrage",
+      change_cancel: "Änderung/Storno",
+      callback: "Rückruf",
+    },
+    urgent: "Dringend",
+    done: "Done",
+    markDone: "Mark done",
+    reopen: "Reopen",
+    created: "Received",
+    fields: {
+      arrival: "Arrival",
+      departure: "Departure",
+      nights: "Nights",
+      guests: "Guests",
+      roomType: "Room type",
+      email: "Email",
+      bookingName: "Booking name",
+      changeDetails: "Change",
+      topic: "Topic",
+      preferredTime: "Call back",
+      notes: "Notes",
+    },
+    callPhone: "Call",
+  },
+
+  calls: {
+    title: "Recent calls",
+    empty: "No calls yet.",
+    inProgress: "In progress",
+    noSummary: "Summary follows after the call.",
+    transcript: "Show transcript",
+  },
+
+  meter: {
+    title: "Free Retell credit",
+    // ~60 minutes: the $10 signup credit at ~$0.13/min, minus text tests.
+    totalMinutes: 60,
+    warnAt: 45,
+    used: (used: number, total: number) => `${used} of ~${total} free minutes used`,
+    calls: (n: number) => `${n} ${n === 1 ? "call" : "calls"}`,
+    warning: "Running low: keep the remaining minutes for the rehearsal and the demo.",
+  },
 } as const;

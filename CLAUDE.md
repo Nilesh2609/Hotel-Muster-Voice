@@ -22,10 +22,11 @@ A **prototype** of an inbound AI phone receptionist for Hotel Rennschuh (Göttin
 - Builder: Nilesh (product designer, intermediate coder). Explain non-obvious choices in 1–2 lines.
 
 ### In scope
-1. `/`: web call page
-2. `/api/retell/function`: `create_request` custom function endpoint
-3. `/api/retell/webhook`: call event log
-4. `/requests`: live board + minutes meter; `/demo`: call + board side by side
+1. `/`: owner dashboard (stats, live requests board, minutes meter, recent calls with transcripts)
+2. `/call`: web call page (used for the phone demo in a smartphone browser)
+3. `/api/retell/function`: `create_request` custom function endpoint
+4. `/api/retell/webhook`: call event log
+5. `/demo`: call + live board side by side; `/requests` redirects to `/`
 
 ### Out of scope (do NOT build unless asked)
 Table reservations (a caller who wants a table gets a callback request instead), phone numbers, call transfer, outbound calls, live availability or PMS integration, payments, login/auth, email/SMS notifications, ElevenLabs integration, i18n framework.
@@ -137,9 +138,10 @@ calls: {
 
 | Route | Who | Purpose |
 |---|---|---|
-| `/` | demo | "Call Hotel Rennschuh" web call |
+| `/` | owner | Dashboard: stats, live requests board (New/Done/All), minutes meter, recent calls |
+| `/call` | demo | "Call Hotel Rennschuh" web call (phone demo) |
 | `/demo` | demo | Call button + live requests side by side (desktop), stacked (mobile) |
-| `/requests` | demo | Live requests board + calls list + free-minutes meter |
+| `/requests` | n/a | Redirects to `/` |
 | `/api/retell/function` | Retell only | `create_request` custom function |
 | `/api/retell/webhook` | Retell only | Call events (`call_started`, `call_ended`, `call_analyzed`) |
 
@@ -150,16 +152,20 @@ calls: {
 ```
 app/
   layout.tsx
-  page.tsx                    # call page
+  page.tsx                    # owner dashboard
+  call/page.tsx               # call page
   demo/page.tsx
-  requests/page.tsx
+  requests/page.tsx           # redirect to /
   api/retell/function/route.ts
   api/retell/webhook/route.ts
 components/
   ConvexClientProvider.tsx
   CallButton.tsx              # Retell browser SDK lives here only
+  DashboardNav.tsx
+  StatsBar.tsx
   RequestsBoard.tsx
   RequestCard.tsx
+  CallsList.tsx
   MinutesMeter.tsx
   ui/                         # shadcn
 convex/
@@ -261,3 +267,4 @@ lib/
 - 2026-10-26: Retell agent "Rennschuh Rezeption" set up, text-tested (AI disclosure, check-in/parking, no price, English switch, save) and published as v1. Knowledge base drafted from rennschuh.de (`knowledge-base.md`, no room prices); verify with the manager before the demo.
 - 2026-10-26: Task 5 call page built (`components/CallButton.tsx`, RetellClient v3). Retell public key allows only `rennschuh-voice.vercel.app`; "Abuse Prevention" (reCAPTCHA) must stay off because the page sends no reCAPTCHA token. Phone demo = this page on a smartphone browser (decided over a $2/month Retell number to keep €0).
 - 2026-10-26: Tasks 4 and 5 verified live: a web call from Nilesh's phone reached the agent and the call was logged in Convex `calls` via the webhook.
+- 2026-10-26: At Nilesh's request `/` became an owner dashboard (monitor + mark requests done/reopen); the call page moved to `/call`. Still no login (test data only); staff login is a pilot prerequisite.

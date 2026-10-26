@@ -39,6 +39,18 @@ export function formatTime(ms: number): string {
   return timeFormat.format(ms);
 }
 
+const dayKey = new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE }); // "YYYY-MM-DD"
+
+/** True if both instants fall on the same calendar day in Berlin. */
+export function isSameBerlinDay(a: number, b: number): boolean {
+  return dayKey.format(a) === dayKey.format(b);
+}
+
+/** UTC ms → "14:05" today, otherwise "Friday, 14.11.2026, 14:05". */
+export function formatWhen(ms: number, now: number = Date.now()): string {
+  return isSameBerlinDay(ms, now) ? formatTime(ms) : `${formatDate(ms)}, ${formatTime(ms)}`;
+}
+
 /** Milliseconds → "3m 12s" (or "45s" under a minute). */
 export function formatDuration(ms: number): string {
   const totalSeconds = Math.max(0, Math.round(ms / 1000));
