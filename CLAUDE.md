@@ -256,3 +256,4 @@ lib/
 - 2026-10-23: Convex deploy key for Vercel has only `deployment:deploy`.
 - 2026-10-25: Task 2 verified with convex-test (outside the repo, no new dependencies) instead of manual dashboard checks. `convex/_generated` is generated offline (`npx convex codegen --system-udfs`) and committed.
 - 2026-10-26: Task 3 code done and tested (production build, Retell-signed requests, stand-in Convex). Phone numbers starting with a single `0` are treated as German (`+49`). No `runtime` export in routes: Cache Components only allows the default Node runtime. Still to do: connect `create_request` in the Retell agent once the agent is set up.
+- 2026-10-26: First Retell text test returned 401: `RETELL_API_KEY` in Vercel must be the Retell API key with the **webhook** badge (Retell signs function calls and webhooks with that key).
