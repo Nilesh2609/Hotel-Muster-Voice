@@ -22,11 +22,28 @@ export async function verifyRetellRequest(
     console.error("RETELL_API_KEY is not set; rejecting Retell request.");
     return false;
   }
-  if (!signatureHeader) return false;
-
-  try {
-    return await Retell.verify(rawBody, apiKey, signatureHeader);
-  } catch {
+  if (!signatureHeader) {
+    console.warn("Retell signature rejected: no X-Retell-Signature header.");
     return false;
   }
+
+  let valid = false;
+  try {
+    valid = await Retell.verify(rawBody, apiKey, signatureHeader);
+  } catch {
+    valid = false;
+  }
+  if (!valid) logRejection(signatureHeader, apiKey);
+  return valid;
+}
+
+// Says why a signature failed, without logging the key or the signature itself.
+function logRejection(signature: string, apiKey: string) {
+  const match = /^v=(\d+),d=([0-9a-f]+)$/i.exec(signature);
+  console.warn("Retell signature rejected", {
+    format: match ? "v=…,d=…" : `unexpected (${signature.length} chars)`,
+    clockSkewSeconds: match ? Math.round((Date.now() - Number(match[1])) / 1000) : null,
+    keyLength: apiKey.length,
+    keyLooksLikeApiKey: apiKey.startsWith("key_"),
+  });
 }
