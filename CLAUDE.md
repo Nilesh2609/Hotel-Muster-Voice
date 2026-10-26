@@ -255,3 +255,4 @@ lib/
 - 2026-10-23: shadcn/ui uses the "new-york" style (Tailwind v4, neutral) because `ui.shadcn.com` is blocked in the cloud environment; installed with the shadcn CLI from the official registry sources on GitHub. Components import `cn` from the `cn` package.
 - 2026-10-23: Convex deploy key for Vercel has only `deployment:deploy`.
 - 2026-10-25: Task 2 verified with convex-test (outside the repo, no new dependencies) instead of manual dashboard checks. `convex/_generated` is generated offline (`npx convex codegen --system-udfs`) and committed.
+- 2026-10-26: Task 3 code done and tested (production build, Retell-signed requests, stand-in Convex). Phone numbers starting with a single `0` are treated as German (`+49`). No `runtime` export in routes: Cache Components only allows the default Node runtime. Still to do: connect `create_request` in the Retell agent once the agent is set up.
