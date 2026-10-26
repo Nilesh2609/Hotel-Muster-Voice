@@ -16,7 +16,8 @@ export async function verifyRetellRequest(
     return true;
   }
 
-  const apiKey = process.env.RETELL_API_KEY;
+  // Trim: a key pasted into the Vercel dashboard can pick up stray whitespace.
+  const apiKey = process.env.RETELL_API_KEY?.trim();
   if (!apiKey) {
     console.error("RETELL_API_KEY is not set; rejecting Retell request.");
     return false;
