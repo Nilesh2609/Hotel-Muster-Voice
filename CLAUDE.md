@@ -239,8 +239,8 @@ lib/
 - [x] 1. Initialize + deploy (Next.js, Tailwind, shadcn, Convex, Vercel)
 - [x] 2. Convex schema + functions (requests, calls, secret guard, clear test data)
 - [x] 3. `create_request` function endpoint + connect it in Retell
-- [ ] 4. Call webhook + connect it in Retell
-- [ ] 5. Web call page (`/`)
+- [x] 4. Call webhook + connect it in Retell
+- [x] 5. Web call page (`/`, moves to `/call` in Task 6)
 - [ ] 6. Requests board, minutes meter, `/demo` split view
 - [ ] 7. Voice test script, 10 calls (manual)
 - [ ] 8. Demo rehearsal + 23 Nov demo (manual)
@@ -260,3 +260,4 @@ lib/
 - 2026-10-26: Task 3 verified end to end: Retell text test saved a request (R-2485) through Vercel into Convex. The second 401 was a misnamed Vercel variable (`Retell_API_Key`); env var names are case-sensitive and must match section 8 exactly.
 - 2026-10-26: Retell agent "Rennschuh Rezeption" set up, text-tested (AI disclosure, check-in/parking, no price, English switch, save) and published as v1. Knowledge base drafted from rennschuh.de (`knowledge-base.md`, no room prices); verify with the manager before the demo.
 - 2026-10-26: Task 5 call page built (`components/CallButton.tsx`, RetellClient v3). Retell public key allows only `rennschuh-voice.vercel.app`; "Abuse Prevention" (reCAPTCHA) must stay off because the page sends no reCAPTCHA token. Phone demo = this page on a smartphone browser (decided over a $2/month Retell number to keep €0).
+- 2026-10-26: Tasks 4 and 5 verified live: a web call from Nilesh's phone reached the agent and the call was logged in Convex `calls` via the webhook.
