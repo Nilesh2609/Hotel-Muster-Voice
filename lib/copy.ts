@@ -10,6 +10,24 @@ export const copy = {
     title: "Hotel Rennschuh: AI receptionist prototype",
     intro:
       "Call the hotel from your browser and speak with its AI assistant in German or English.",
+    location: "Reception · Göttingen",
+  },
+
+  call: {
+    start: "Call Hotel Rennschuh",
+    end: "End call",
+    again: "Call again",
+    idle: "Tap to call",
+    connecting: "Connecting…",
+    live: "Connected",
+    ended: "Call ended",
+    aiNote: "You'll speak with an AI assistant. Test prototype.",
+    speakerTip: "Tip: turn your volume up or use speaker mode.",
+    micBlocked:
+      "Microphone access is blocked. Allow the microphone for this site in your browser settings (the lock or settings icon next to the address), then call again.",
+    noMic: "No microphone found. Connect a microphone or headset and call again.",
+    notConfigured: "Calling isn't set up yet: the Retell public key or agent ID is missing.",
+    failed: "The call couldn't connect. Please check your internet connection and try again.",
   },
 
   demo: {
