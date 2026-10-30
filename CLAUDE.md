@@ -74,7 +74,7 @@ Browser (/ or /demo)
 
 1. **Retell API key is server-only** (`RETELL_API_KEY`). The browser only gets the domain-restricted **public key** and the agent ID.
 2. **Verify every Retell request** with the `X-Retell-Signature` header against the **raw request body** before parsing or writing anything. Invalid → HTTP 401, nothing stored. Dev-only exception: if `NODE_ENV === "development"` **and** `RETELL_SKIP_VERIFY === "true"`, skip verification so we can test with curl. Never in production.
-3. **Convex writes from the agent go through Next.js only.** Convex functions are public by default, so `saveFromAgent` and `upsertFromWebhook` take a `serverSecret` argument checked against the Convex env var `CONVEX_SERVER_SECRET`. Never send that secret to the browser. (One exception: `requests.setStatus`, used by the board, is public because it's test data only.)
+3. **Convex writes from the agent go through Next.js only.** Convex functions are public by default, so `saveFromAgent` and `upsertFromWebhook` take a `serverSecret` argument checked against the Convex env var `CONVEX_SERVER_SECRET`. Never send that secret to the browser. (Exceptions: `requests.setStatus` and `settings.setAiEnabled`, used by the dashboard, are public because the prototype has no login and holds test data only.)
 4. **Idempotent writes.** Retell retries a failed function call up to 2 times. Requests are deduplicated by `dedupeKey`; calls are upserted by `callId`.
 5. **Answer the agent fast and in a fixed JSON shape** (the agent's prompt depends on it):
    - `{ "status": "saved", "reference": "R-4821" }`
@@ -130,6 +130,11 @@ calls: {
   updatedAt: number
 }
 // index: by_callId [callId], by_updatedAt [updatedAt]
+
+settings: {                    // one row; no row = AI on
+  aiEnabled: boolean           // false = callers get the normal reception line
+  updatedAt: number            // UTC ms
+}
 ```
 
 ---
@@ -271,3 +276,4 @@ lib/
 - 2026-10-30: Visual redesign for the demo: warm hotel palette (ivory, forest green, brass) in `app/globals.css`, Fraunces serif for headings (via `next/font`, no new dependency), round pulsing call button, request cards with type icon + accent strip (type always written out too). No behaviour or data changes.
 - 2026-10-30: Palette switched to the rennschuh.de brand colours (maroon `#720B03`, brick `#8F3D35`, rose tint `#FFF5F3`, slate text `#535862`), with a maroon header bar like the website. The call button stays green (start) / red (hang up) because callers recognise those everywhere.
 - 2026-10-30: Nilesh chose a **utilitarian** style over the rounded look: square corners, ink-on-paper (`#141414` on `#F3F2EE`), hairline rules, Geist + Geist Mono (Fraunces removed), numbered mono labels, big bold numbers, segmented credit gauge. Maroon `#720B03` from rennschuh.de is the only accent (header band, HR block, call button, urgent, live lamp). Call button is a maroon slab; hang-up is black.
+- 2026-10-30: Dashboard sizes reduced (title, stat numbers). Added an owner switch "AI receptionist: On/Off" (`components/AgentToggle.tsx`, Convex `settings`). Off = `/call` and `/demo` show a normal phone link to reception (`+49 551 900 90`, from rennschuh.de, in `lib/copy.ts`) instead of the AI web call; a call already running is not cut. This is a redirect link, not a Retell call transfer (still out of scope).

@@ -1,8 +1,10 @@
 "use client";
 
 import { ArrowRight, Phone, PhoneOff } from "lucide-react";
+import { useQuery } from "convex/react";
 import { useEffect, useRef, useState } from "react";
 import type { RetellClient, WebCallSession } from "retell-client-js-sdk";
+import { api } from "@/convex/_generated/api";
 import { copy } from "@/lib/copy";
 
 // The only file that talks to Retell in the browser (CLAUDE.md §3). It gets the
@@ -21,6 +23,8 @@ export function CallButton() {
   const callRef = useRef<WebCallSession | null>(null);
   const startedAtRef = useRef<number | null>(null);
   const hungUpRef = useRef(false);
+  // Owner switch on the dashboard. While it is off, callers get the normal reception line.
+  const settings = useQuery(api.settings.get);
 
   // Load the SDK after the page renders (it needs the browser), so a tap can
   // start the call immediately: phones only show the mic prompt right after a tap.
@@ -89,6 +93,35 @@ export function CallButton() {
   }
 
   const inCall = phase === "connecting" || phase === "live";
+  // A call already running is never cut off; the switch applies to the next call.
+  const aiOff = settings?.aiEnabled === false && !inCall;
+
+  if (aiOff) {
+    return (
+      <div className="flex flex-col gap-4">
+        <p
+          role="status"
+          aria-live="polite"
+          className="label-mono flex min-h-8 items-center gap-2 border-y border-foreground py-1.5 font-semibold"
+        >
+          <span aria-hidden className="size-2.5 bg-foreground" />
+          {copy.call.aiOff} · {copy.receptionPhoneDisplay}
+        </p>
+        <a
+          href={`tel:${copy.receptionPhone}`}
+          className="group flex min-h-20 w-full items-center justify-between gap-4 bg-foreground px-5 text-lg font-bold tracking-tight text-background transition-colors hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:text-xl"
+        >
+          <span className="flex items-center gap-3">
+            <Phone aria-hidden className="size-6" />
+            {copy.call.callReception}
+          </span>
+          <span className="font-mono text-sm font-normal">{copy.receptionPhoneDisplay}</span>
+        </a>
+        <p className="font-mono text-xs leading-relaxed text-muted-foreground">{copy.call.aiOffNote}</p>
+      </div>
+    );
+  }
+
   const statusText =
     phase === "live"
       ? `${copy.call.live} · ${formatTimer(elapsed)}`

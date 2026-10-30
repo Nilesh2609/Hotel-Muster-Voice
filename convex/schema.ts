@@ -57,4 +57,10 @@ export default defineSchema({
   })
     .index("by_callId", ["callId"])
     .index("by_updatedAt", ["updatedAt"]),
+
+  // One row: whether the AI receptionist takes calls. No row yet = on.
+  settings: defineTable({
+    aiEnabled: v.boolean(),
+    updatedAt: v.number(), // UTC ms
+  }),
 });

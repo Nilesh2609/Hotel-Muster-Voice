@@ -17,6 +17,7 @@ import type * as admin from "../admin.js";
 import type * as calls from "../calls.js";
 import type * as lib_secret from "../lib/secret.js";
 import type * as requests from "../requests.js";
+import type * as settings from "../settings.js";
 
 /**
  * A utility for referencing Convex functions in your app's API.
@@ -31,6 +32,7 @@ declare const fullApi: ApiFromModules<{
   calls: typeof calls;
   "lib/secret": typeof lib_secret;
   requests: typeof requests;
+  settings: typeof settings;
 }>;
 export declare const api: FilterApi<
   typeof fullApi,

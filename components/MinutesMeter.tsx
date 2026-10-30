@@ -26,7 +26,7 @@ export function MinutesMeter() {
       </div>
       <div className="p-4">
         <p className="flex items-baseline gap-2 tabular-nums">
-          <span className="text-5xl font-bold tracking-tighter">{used}</span>
+          <span className="text-3xl font-bold tracking-tight">{used}</span>
           <span className="font-mono text-sm text-muted-foreground">/ ~{m.totalMinutes} min</span>
         </p>
         {/* Segmented gauge: blocks read like an instrument, not a decoration. */}

@@ -33,7 +33,7 @@ export function StatsBar() {
       {stats.map(({ label, value, accent }, i) => (
         <div
           key={label}
-          className={`flex flex-col-reverse justify-between gap-6 border-border p-4 sm:p-5 ${
+          className={`flex flex-col-reverse justify-between gap-1 border-border px-4 py-3 ${
             i % 2 === 1 ? "border-l" : ""
           } ${i >= 2 ? "border-t sm:border-t-0" : ""} ${i === 2 ? "sm:border-l" : ""}`}
         >
@@ -42,7 +42,7 @@ export function StatsBar() {
             {label}
           </dt>
           <dd
-            className={`text-5xl font-bold tracking-tighter tabular-nums sm:text-6xl ${
+            className={`text-3xl font-bold tracking-tight tabular-nums ${
               accent ? "text-primary" : ""
             }`}
           >

@@ -5,6 +5,9 @@ export const copy = {
   locale: "en-GB",
   appName: "Rennschuh Voice",
   hotelName: "Hotel Rennschuh",
+  // The hotel's normal reception line (rennschuh.de). Used when the AI is switched off.
+  receptionPhone: "+4955190090",
+  receptionPhoneDisplay: "+49 551 900 90",
 
   home: {
     title: "Hotel Rennschuh: AI receptionist prototype",
@@ -29,6 +32,19 @@ export const copy = {
     noMic: "No microphone found. Connect a microphone or headset and call again.",
     notConfigured: "Calling isn't set up yet: the Retell public key or agent ID is missing.",
     failed: "The call couldn't connect. Please check your internet connection and try again.",
+    aiOff: "Reception",
+    callReception: "Call reception",
+    aiOffNote: "The AI receptionist is off right now. Your call goes straight to the reception desk.",
+  },
+
+  agent: {
+    title: "AI receptionist",
+    on: "On",
+    off: "Off",
+    onHint: "The AI answers every call.",
+    offHint: "All calls go to the reception desk:",
+    turnOff: "Turn the AI receptionist off",
+    turnOn: "Turn the AI receptionist on",
   },
 
   nav: {
