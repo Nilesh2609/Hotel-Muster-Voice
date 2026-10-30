@@ -23,6 +23,7 @@ export const copy = {
     ended: "Call ended",
     aiNote: "You'll speak with an AI assistant. Test prototype.",
     speakerTip: "Tip: turn your volume up or use speaker mode.",
+    languages: "Deutsch · English",
     micBlocked:
       "Microphone access is blocked. Allow the microphone for this site in your browser settings (the lock or settings icon next to the address), then call again.",
     noMic: "No microphone found. Connect a microphone or headset and call again.",
@@ -32,6 +33,7 @@ export const copy = {
 
   nav: {
     label: "Main",
+    tagline: "AI receptionist",
     dashboard: "Dashboard",
     call: "Call",
     demo: "Live demo",
@@ -40,6 +42,8 @@ export const copy = {
   dashboard: {
     title: "Reception dashboard",
     intro: "Everything the AI receptionist handled, live. Test data only.",
+    eyebrow: "Göttingen",
+    live: "Live",
   },
 
   stats: {
@@ -109,6 +113,7 @@ export const copy = {
     warnAt: 45,
     used: (used: number, total: number) => `${used} of ~${total} free minutes used`,
     calls: (n: number) => `${n} ${n === 1 ? "call" : "calls"}`,
+    left: (n: number) => `~${n} min left`,
     warning: "Running low: keep the remaining minutes for the rehearsal and the demo.",
   },
 } as const;

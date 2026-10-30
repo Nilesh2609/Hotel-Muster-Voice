@@ -13,11 +13,25 @@ const links = [
 export function DashboardNav() {
   const pathname = usePathname();
   return (
-    <header className="border-b">
+    <header className="sticky top-0 z-20 border-b border-border/70 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2">
-        <span className="font-semibold">{copy.hotelName}</span>
+        <Link
+          href="/"
+          className="flex min-h-11 items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-ring"
+        >
+          <span
+            aria-hidden
+            className="grid size-9 place-items-center rounded-full bg-primary font-display text-lg font-semibold text-primary-foreground shadow-sm ring-2 ring-brass/60 ring-offset-2 ring-offset-background"
+          >
+            R
+          </span>
+          <span className="flex flex-col leading-tight">
+            <span className="font-display text-base font-semibold">{copy.hotelName}</span>
+            <span className="text-xs text-muted-foreground">{copy.nav.tagline}</span>
+          </span>
+        </Link>
         <nav aria-label={copy.nav.label}>
-          <ul className="flex gap-1">
+          <ul className="flex gap-1 rounded-full border bg-card/70 p-1 shadow-xs">
             {links.map(({ href, label }) => {
               const active = pathname === href;
               return (
@@ -25,8 +39,10 @@ export function DashboardNav() {
                   <Link
                     href={href}
                     aria-current={active ? "page" : undefined}
-                    className={`inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-ring ${
-                      active ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground"
+                    className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring ${
+                      active
+                        ? "bg-primary text-primary-foreground shadow-sm"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
                     }`}
                   >
                     {label}

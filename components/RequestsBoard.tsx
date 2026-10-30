@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "convex/react";
+import { Inbox } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { RequestCard } from "@/components/RequestCard";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -20,13 +21,22 @@ export function RequestsBoard() {
   return (
     <section aria-labelledby="board-title" className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="board-title" className="text-lg font-semibold">
+        <h2 id="board-title" className="flex items-center gap-2 font-display text-2xl font-semibold">
           {copy.board.title}
+          {requests !== undefined && (
+            <span className="rounded-full bg-primary/10 px-2.5 py-0.5 font-sans text-sm font-medium tabular-nums text-primary">
+              {requests.length}
+            </span>
+          )}
         </h2>
         <Tabs value={filter} onValueChange={(value) => setFilter(value as Filter)}>
-          <TabsList className="h-auto">
+          <TabsList className="h-auto rounded-full border bg-card p-1 shadow-xs">
             {(["new", "done", "all"] as const).map((value) => (
-              <TabsTrigger key={value} value={value} className="min-h-11 min-w-16 px-3">
+              <TabsTrigger
+                key={value}
+                value={value}
+                className="min-h-11 min-w-16 rounded-full px-4 data-[state=active]:bg-primary! data-[state=active]:text-primary-foreground! data-[state=active]:shadow-sm"
+              >
                 {copy.board.tabs[value]}
               </TabsTrigger>
             ))}
@@ -35,13 +45,21 @@ export function RequestsBoard() {
       </div>
 
       {requests === undefined ? (
-        <p className="text-sm text-muted-foreground">{copy.board.loading}</p>
+        <div className="space-y-3">
+          <p className="sr-only">{copy.board.loading}</p>
+          {[0, 1, 2].map((i) => (
+            <div key={i} aria-hidden className="h-44 animate-pulse rounded-2xl border bg-card" />
+          ))}
+        </div>
       ) : requests.length === 0 ? (
-        <p className="rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground">
-          {copy.board.empty}
-        </p>
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed bg-card/60 px-6 py-14 text-center">
+          <span aria-hidden className="grid size-12 place-items-center rounded-full bg-muted text-muted-foreground">
+            <Inbox className="size-5" />
+          </span>
+          <p className="text-sm text-muted-foreground">{copy.board.empty}</p>
+        </div>
       ) : (
-        <ul className="grid gap-3">
+        <ul className="grid gap-4">
           {requests.map((request) => (
             <li key={request._id}>
               <RequestCard request={request} highlight={highlighted.has(request._id)} />

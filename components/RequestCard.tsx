@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation } from "convex/react";
-import { AlertTriangle, CheckCircle2, Phone, RotateCcw } from "lucide-react";
+import { AlertTriangle, BedDouble, CalendarClock, CheckCircle2, Phone, PhoneCall, RotateCcw } from "lucide-react";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,14 @@ import { formatIsoDate, formatWhen } from "@/lib/time";
 
 const t = copy.request;
 
+// One icon and accent colour per request type, so cards are scannable at a glance
+// (the type is always written out too, never shown by colour alone).
+const typeStyle = {
+  room_booking: { icon: BedDouble, accent: "bg-primary", chip: "bg-primary/10 text-primary" },
+  change_cancel: { icon: CalendarClock, accent: "bg-brass", chip: "bg-brass/15 text-brass-foreground" },
+  callback: { icon: PhoneCall, accent: "bg-sky-600", chip: "bg-sky-600/10 text-sky-700 dark:text-sky-300" },
+} as const;
+
 export function RequestCard({
   request,
   highlight = false,
@@ -22,60 +30,74 @@ export function RequestCard({
 }) {
   const setStatus = useMutation(api.requests.setStatus);
   const done = request.status === "done";
+  const style = typeStyle[request.type];
+  const TypeIcon = style.icon;
 
   return (
     <Card
-      className={`gap-4 py-4 transition-colors duration-1000 ${
-        highlight ? "bg-amber-50 ring-2 ring-amber-300 dark:bg-amber-950/40" : ""
-      } ${done ? "opacity-75" : ""}`}
+      className={`relative gap-4 overflow-hidden rounded-2xl py-5 shadow-xs transition-all duration-700 hover:shadow-md ${
+        highlight ? "bg-amber-50 ring-2 ring-brass dark:bg-amber-950/40" : ""
+      } ${done ? "opacity-70" : ""}`}
     >
-      <CardHeader className="gap-2 px-4">
+      <span aria-hidden className={`absolute inset-y-0 left-0 w-1 ${request.urgent ? "bg-destructive" : style.accent}`} />
+      <CardHeader className="gap-3 px-5">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="secondary">{t.types[request.type]}</Badge>
+          <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${style.chip}`}>
+            <TypeIcon aria-hidden className="size-3.5" />
+            {t.types[request.type]}
+          </span>
           {request.urgent && (
-            <Badge variant="destructive">
+            <Badge variant="destructive" className="py-1">
               <AlertTriangle aria-hidden />
               {t.urgent}
             </Badge>
           )}
           {done && (
-            <Badge variant="outline">
+            <Badge variant="outline" className="py-1 text-success">
               <CheckCircle2 aria-hidden />
               {t.done}
             </Badge>
           )}
-          <Badge variant="outline" title={request.language === "de" ? "Deutsch" : "English"}>
+          <Badge variant="outline" className="py-1" title={request.language === "de" ? "Deutsch" : "English"}>
             {request.language.toUpperCase()}
           </Badge>
-          <span className="ml-auto font-mono text-sm text-muted-foreground">
+          <span className="ml-auto rounded-md bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground">
             {request.reference}
           </span>
         </div>
-        <div>
-          <h3 className="text-base font-semibold">{request.guestName}</h3>
-          <a
-            href={`tel:${request.phone}`}
-            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
-            aria-label={`${t.callPhone} ${request.phone}`}
+        <div className="flex items-center gap-3">
+          <span
+            aria-hidden
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-secondary font-display text-base font-semibold text-secondary-foreground"
           >
-            <Phone aria-hidden className="size-4" />
-            {request.phone}
-          </a>
+            {initials(request.guestName)}
+          </span>
+          <div className="min-w-0">
+            <h3 className="truncate font-display text-lg font-semibold">{request.guestName}</h3>
+            <a
+              href={`tel:${request.phone}`}
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+              aria-label={`${t.callPhone} ${request.phone}`}
+            >
+              <Phone aria-hidden className="size-3.5" />
+              {request.phone}
+            </a>
+          </div>
         </div>
       </CardHeader>
 
-      <CardContent className="space-y-3 px-4">
-        <p className="text-sm">{request.summary}</p>
+      <CardContent className="space-y-4 px-5">
+        <p className="rounded-xl bg-muted/70 px-4 py-3 text-sm leading-relaxed">{request.summary}</p>
         <TypeFields request={request} />
       </CardContent>
 
-      <CardFooter className="flex items-center justify-between gap-3 px-4">
+      <CardFooter className="flex items-center justify-between gap-3 border-t px-5 pt-4 [.border-t]:pt-4">
         <span className="text-xs text-muted-foreground">
           {t.created} {formatWhen(request.createdAt)}
         </span>
         <Button
           variant={done ? "outline" : "default"}
-          className="min-h-11"
+          className="min-h-11 rounded-full px-5"
           onClick={() => setStatus({ id: request._id, status: done ? "new" : "done" })}
         >
           {done ? <RotateCcw aria-hidden /> : <CheckCircle2 aria-hidden />}
@@ -84,6 +106,12 @@ export function RequestCard({
       </CardFooter>
     </Card>
   );
+}
+
+function initials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  const letters = parts.length > 1 ? parts[0][0] + parts[parts.length - 1][0] : (parts[0] ?? "?").slice(0, 2);
+  return letters.toUpperCase();
 }
 
 function TypeFields({ request: r }: { request: Doc<"requests"> }) {
@@ -112,11 +140,11 @@ function TypeFields({ request: r }: { request: Doc<"requests"> }) {
 
   if (rows.length === 0) return null;
   return (
-    <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+    <dl className="grid grid-cols-1 gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
       {rows.map(([label, value]) => (
-        <div key={label} className="contents">
-          <dt className="text-muted-foreground">{label}</dt>
-          <dd>{value}</dd>
+        <div key={label} className="min-w-0">
+          <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</dt>
+          <dd className="mt-0.5 break-words font-medium">{value}</dd>
         </div>
       ))}
     </dl>

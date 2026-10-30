@@ -3,7 +3,6 @@
 import { Phone, PhoneOff } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { RetellClient, WebCallSession } from "retell-client-js-sdk";
-import { Button } from "@/components/ui/button";
 import { copy } from "@/lib/copy";
 
 // The only file that talks to Retell in the browser (CLAUDE.md §3). It gets the
@@ -99,34 +98,65 @@ export function CallButton() {
           ? `${copy.call.ended} · ${formatTimer(elapsed)}`
           : copy.call.idle;
 
+  const label = inCall
+    ? copy.call.end
+    : phase === "ended" || phase === "error"
+      ? copy.call.again
+      : copy.call.start;
+
   return (
-    <div className="flex flex-col items-center gap-5 text-center">
-      <p role="status" aria-live="polite" className="min-h-6 text-base font-medium tabular-nums">
+    <div className="flex flex-col items-center gap-6 text-center">
+      <p
+        role="status"
+        aria-live="polite"
+        className={`inline-flex min-h-8 items-center gap-2 rounded-full px-3.5 py-1 text-sm font-medium tabular-nums ${
+          phase === "live"
+            ? "bg-success/10 text-success"
+            : phase === "connecting"
+              ? "bg-brass/15 text-brass-foreground"
+              : "bg-muted text-muted-foreground"
+        }`}
+      >
+        {inCall && (
+          <span aria-hidden className="relative flex size-2">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-current opacity-60" />
+            <span className="relative inline-flex size-2 rounded-full bg-current" />
+          </span>
+        )}
         {statusText}
       </p>
 
-      {inCall ? (
-        <Button
-          type="button"
-          onClick={endCall}
-          className="h-16 min-w-56 rounded-full bg-red-600 px-8 text-lg text-white hover:bg-red-700 focus-visible:ring-red-600/50"
-        >
-          <PhoneOff aria-hidden className="size-6" />
-          {copy.call.end}
-        </Button>
-      ) : (
-        <Button
-          type="button"
-          onClick={startCall}
-          className="h-16 min-w-56 rounded-full bg-emerald-600 px-8 text-lg text-white hover:bg-emerald-700 focus-visible:ring-emerald-600/50"
-        >
-          <Phone aria-hidden className="size-6" />
-          {phase === "ended" || phase === "error" ? copy.call.again : copy.call.start}
-        </Button>
-      )}
+      {/* Big round button: the whole column (circle + label) is one tap target. */}
+      <button
+        type="button"
+        onClick={inCall ? endCall : startCall}
+        className="group flex flex-col items-center gap-3 rounded-3xl p-2 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60"
+      >
+        <span className="relative grid size-28 place-items-center">
+          {inCall && (
+            <>
+              <span aria-hidden className={`animate-call-ring absolute inset-0 rounded-full ${phase === "live" ? "bg-success" : "bg-brass"}`} />
+              <span
+                aria-hidden
+                className={`animate-call-ring absolute inset-0 rounded-full [animation-delay:1.1s] ${phase === "live" ? "bg-success" : "bg-brass"}`}
+              />
+            </>
+          )}
+          <span
+            className={`relative grid size-28 place-items-center rounded-full text-white shadow-lg transition-transform duration-200 group-hover:scale-105 group-active:scale-95 ${
+              inCall
+                ? "bg-linear-to-b from-red-500 to-red-700 shadow-red-700/30"
+                : "bg-linear-to-b from-emerald-500 to-emerald-700 shadow-emerald-700/30"
+            }`}
+          >
+            {inCall ? <PhoneOff aria-hidden className="size-10" /> : <Phone aria-hidden className="size-10" />}
+          </span>
+        </span>
+        <span className="text-lg font-semibold">{label}</span>
+      </button>
 
       {error && (
-        <p role="alert" className="max-w-sm text-sm text-destructive">
+        <p role="alert" className="max-w-sm rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive">
           {copy.call[error]}
         </p>
       )}
