@@ -17,11 +17,7 @@ export default function DashboardPage() {
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-8 px-4 py-6 sm:py-8">
         <div className="grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-10">
         <header className="space-y-2">
-          <p className="label-mono flex flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground">
-            <span>{copy.hotelName}</span>
-            <span aria-hidden>/</span>
-            <span>{copy.dashboard.eyebrow}</span>
-            <span aria-hidden>/</span>
+          <p className="label-mono">
             <LiveStatus />
           </p>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">

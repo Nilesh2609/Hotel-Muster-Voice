@@ -60,7 +60,6 @@ const en = {
   dashboard: {
     title: "Reception dashboard",
     intro: "Every call and request at a glance, live. Test data only.",
-    eyebrow: "Göttingen",
     live: "Live",
     aiOff: "Paused",
   },
@@ -198,7 +197,6 @@ const de: Copy = {
   dashboard: {
     title: "Rezeptions-Übersicht",
     intro: "Alle Anrufe und Anfragen auf einen Blick, live. Nur Testdaten.",
-    eyebrow: "Göttingen",
     live: "Live",
     aiOff: "Pausiert",
   },
