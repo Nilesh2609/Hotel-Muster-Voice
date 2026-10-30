@@ -3,13 +3,14 @@
 import { useQuery } from "convex/react";
 import { Plus } from "lucide-react";
 import { api } from "@/convex/_generated/api";
-import { copy } from "@/lib/copy";
+import { useCopy } from "@/components/LanguageProvider";
 import { formatDuration, formatWhen } from "@/lib/time";
 
-const c = copy.calls;
 
 /** The 20 most recent calls: when, how long, summary, and the transcript on demand. */
 export function CallsList() {
+  const copy = useCopy();
+  const c = copy.calls;
   const calls = useQuery(api.calls.list);
 
   return (
@@ -32,7 +33,7 @@ export function CallsList() {
             return (
               <li key={call._id} className="space-y-1 px-4 py-3">
                 <div className="flex items-center justify-between gap-3 font-mono text-xs tabular-nums">
-                  <span className="font-semibold">{formatWhen(call.startedAt ?? call.updatedAt)}</span>
+                  <span className="font-semibold">{formatWhen(call.startedAt ?? call.updatedAt, copy.locale)}</span>
                   {call.durationMs !== undefined ? (
                     <span className="text-muted-foreground">{formatDuration(call.durationMs)}</span>
                   ) : (

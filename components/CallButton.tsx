@@ -5,7 +5,7 @@ import { useQuery } from "convex/react";
 import { useEffect, useRef, useState } from "react";
 import type { RetellClient, WebCallSession } from "retell-client-js-sdk";
 import { api } from "@/convex/_generated/api";
-import { copy } from "@/lib/copy";
+import { useCopy } from "@/components/LanguageProvider";
 
 // The only file that talks to Retell in the browser (CLAUDE.md §3). It gets the
 // public key and agent ID only; the secret API key never reaches the browser.
@@ -16,6 +16,7 @@ type Phase = "idle" | "connecting" | "live" | "ended" | "error";
 type ErrorKind = "micBlocked" | "noMic" | "notConfigured" | "failed";
 
 export function CallButton() {
+  const copy = useCopy();
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState<ErrorKind | null>(null);
   const [elapsed, setElapsed] = useState(0);

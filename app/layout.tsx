@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ConvexClientProvider } from "@/components/ConvexClientProvider";
+import { LanguageProvider } from "@/components/LanguageProvider";
 import { Toaster } from "@/components/ui/sonner";
-import { copy } from "@/lib/copy";
+import { copies, defaultLang } from "@/lib/copy";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: copy.appName,
-  description: copy.home.title,
+  title: copies[defaultLang].appName,
+  description: copies[defaultLang].home.title,
 };
 
 export const viewport: Viewport = {
@@ -29,11 +30,13 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang={defaultLang}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <ConvexClientProvider>{children}</ConvexClientProvider>
+        <ConvexClientProvider>
+          <LanguageProvider>{children}</LanguageProvider>
+        </ConvexClientProvider>
         <Toaster />
       </body>
     </html>

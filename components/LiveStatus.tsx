@@ -2,10 +2,11 @@
 
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
-import { copy } from "@/lib/copy";
+import { useCopy } from "@/components/LanguageProvider";
 
 /** "Live" with a blinking lamp while the AI takes calls; a still grey "AI off" when switched off. */
 export function LiveStatus() {
+  const copy = useCopy();
   const settings = useQuery(api.settings.get);
   const on = settings?.aiEnabled ?? true;
 

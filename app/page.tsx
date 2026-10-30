@@ -1,3 +1,5 @@
+"use client";
+
 import { AgentToggle } from "@/components/AgentToggle";
 import { CallsList } from "@/components/CallsList";
 import { DashboardNav } from "@/components/DashboardNav";
@@ -5,9 +7,10 @@ import { LiveStatus } from "@/components/LiveStatus";
 import { MinutesMeter } from "@/components/MinutesMeter";
 import { RequestsBoard } from "@/components/RequestsBoard";
 import { StatsBar } from "@/components/StatsBar";
-import { copy } from "@/lib/copy";
+import { useCopy } from "@/components/LanguageProvider";
 
 export default function DashboardPage() {
+  const copy = useCopy();
   return (
     <>
       <DashboardNav />

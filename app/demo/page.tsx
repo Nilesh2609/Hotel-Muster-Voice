@@ -1,9 +1,12 @@
+"use client";
+
 import { CallButton } from "@/components/CallButton";
 import { DashboardNav } from "@/components/DashboardNav";
 import { RequestsBoard } from "@/components/RequestsBoard";
-import { copy } from "@/lib/copy";
+import { useCopy } from "@/components/LanguageProvider";
 
 export default function DemoPage() {
+  const copy = useCopy();
   return (
     <>
       <DashboardNav />

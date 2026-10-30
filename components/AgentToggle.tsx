@@ -2,12 +2,13 @@
 
 import { useMutation, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
-import { copy } from "@/lib/copy";
+import { useCopy } from "@/components/LanguageProvider";
 
-const a = copy.agent;
 
 /** Owner switch: AI receptionist on, or every call goes to the normal reception line. */
 export function AgentToggle() {
+  const copy = useCopy();
+  const a = copy.agent;
   const settings = useQuery(api.settings.get);
   const setAiEnabled = useMutation(api.settings.setAiEnabled);
   const on = settings?.aiEnabled ?? true;

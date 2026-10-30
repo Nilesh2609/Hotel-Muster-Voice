@@ -5,10 +5,9 @@ import { AlertTriangle, Check, Phone, RotateCcw } from "lucide-react";
 import type { ReactNode } from "react";
 import { api } from "@/convex/_generated/api";
 import type { Doc } from "@/convex/_generated/dataModel";
-import { copy } from "@/lib/copy";
+import { useCopy } from "@/components/LanguageProvider";
 import { formatIsoDate, formatWhen } from "@/lib/time";
 
-const t = copy.request;
 
 export function RequestCard({
   request,
@@ -17,6 +16,8 @@ export function RequestCard({
   request: Doc<"requests">;
   highlight?: boolean;
 }) {
+  const copy = useCopy();
+  const t = copy.request;
   const setStatus = useMutation(api.requests.setStatus);
   const done = request.status === "done";
 
@@ -67,7 +68,7 @@ export function RequestCard({
 
       <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-2">
         <span className="label-mono text-muted-foreground">
-          {t.created} {formatWhen(request.createdAt)}
+          {t.created} {formatWhen(request.createdAt, copy.locale)}
         </span>
         <button
           type="button"
@@ -85,6 +86,8 @@ export function RequestCard({
 }
 
 function TypeFields({ request: r }: { request: Doc<"requests"> }) {
+  const copy = useCopy();
+  const t = copy.request;
   const f = t.fields;
   const rows: [string, ReactNode][] = [];
   const add = (label: string, value: ReactNode | undefined) => {
@@ -92,15 +95,15 @@ function TypeFields({ request: r }: { request: Doc<"requests"> }) {
   };
 
   if (r.type === "room_booking") {
-    add(f.arrival, r.arrivalDate && formatIsoDate(r.arrivalDate));
-    add(f.departure, r.departureDate && formatIsoDate(r.departureDate));
+    add(f.arrival, r.arrivalDate && formatIsoDate(r.arrivalDate, copy.locale));
+    add(f.departure, r.departureDate && formatIsoDate(r.departureDate, copy.locale));
     add(f.nights, r.nights);
     add(f.guests, r.guests);
     add(f.roomType, r.roomType);
     add(f.email, r.email);
   } else if (r.type === "change_cancel") {
     add(f.bookingName, r.bookingName);
-    add(f.arrival, r.arrivalDate && formatIsoDate(r.arrivalDate));
+    add(f.arrival, r.arrivalDate && formatIsoDate(r.arrivalDate, copy.locale));
     add(f.changeDetails, r.changeDetails);
   } else {
     add(f.topic, r.topic);

@@ -3,13 +3,13 @@
 import { useQuery } from "convex/react";
 import { AlertTriangle } from "lucide-react";
 import { api } from "@/convex/_generated/api";
-import { copy } from "@/lib/copy";
+import { useCopy } from "@/components/LanguageProvider";
 
-const m = copy.meter;
 const SEGMENTS = 20; // one block = 3 of the ~60 free minutes
 
 /** How much of the free Retell credit test calls have used (from logged call durations). */
 export function MinutesMeter() {
+  const m = useCopy().meter;
   const usage = useQuery(api.calls.usage);
   const used = usage?.totalMinutes ?? 0;
   const warn = used > m.warnAt;

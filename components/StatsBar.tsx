@@ -3,11 +3,12 @@
 import { useQuery } from "convex/react";
 import { useEffect, useState } from "react";
 import { api } from "@/convex/_generated/api";
-import { copy } from "@/lib/copy";
+import { useCopy } from "@/components/LanguageProvider";
 import { isSameBerlinDay } from "@/lib/time";
 
 /** Four headline numbers for the owner, updated live. */
 export function StatsBar() {
+  const copy = useCopy();
   const open = useQuery(api.requests.list, { status: "new" });
   const calls = useQuery(api.calls.list);
   const usage = useQuery(api.calls.usage);

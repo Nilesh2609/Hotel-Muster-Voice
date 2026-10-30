@@ -1,16 +1,23 @@
 // Display helpers: everything is shown in Berlin time via Intl, never by manual offsets.
 
-import { copy } from "@/lib/copy";
-
 const TIME_ZONE = "Europe/Berlin";
 
-const dateParts = new Intl.DateTimeFormat(copy.locale, {
-  timeZone: TIME_ZONE,
-  weekday: "long",
-  day: "2-digit",
-  month: "2-digit",
-  year: "numeric",
-});
+// One formatter per locale, created on first use (weekday names follow the UI language).
+const datePartsByLocale = new Map<string, Intl.DateTimeFormat>();
+function dateParts(locale: string) {
+  let f = datePartsByLocale.get(locale);
+  if (!f) {
+    f = new Intl.DateTimeFormat(locale, {
+      timeZone: TIME_ZONE,
+      weekday: "long",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    });
+    datePartsByLocale.set(locale, f);
+  }
+  return f;
+}
 
 const timeFormat = new Intl.DateTimeFormat("de-DE", {
   timeZone: TIME_ZONE,
@@ -19,19 +26,19 @@ const timeFormat = new Intl.DateTimeFormat("de-DE", {
   hour12: false,
 });
 
-/** UTC ms → "Friday, 14.11.2026" (weekday language follows copy.locale). */
-export function formatDate(ms: number): string {
+/** UTC ms → "Friday, 14.11.2026" / "Freitag, 14.11.2026" (weekday in `locale`). */
+export function formatDate(ms: number, locale: string): string {
   const parts = Object.fromEntries(
-    dateParts.formatToParts(ms).map((p) => [p.type, p.value]),
+    dateParts(locale).formatToParts(ms).map((p) => [p.type, p.value]),
   );
   return `${parts.weekday}, ${parts.day}.${parts.month}.${parts.year}`;
 }
 
 /** "2026-11-14" (a calendar date, no time) → "Friday, 14.11.2026". */
-export function formatIsoDate(isoDate: string): string {
+export function formatIsoDate(isoDate: string, locale: string): string {
   const [y, m, d] = isoDate.split("-").map(Number);
   // Noon UTC falls on the same calendar day in Berlin all year round.
-  return formatDate(Date.UTC(y, m - 1, d, 12));
+  return formatDate(Date.UTC(y, m - 1, d, 12), locale);
 }
 
 /** UTC ms → "14:05". */
@@ -47,8 +54,8 @@ export function isSameBerlinDay(a: number, b: number): boolean {
 }
 
 /** UTC ms → "14:05" today, otherwise "Friday, 14.11.2026, 14:05". */
-export function formatWhen(ms: number, now: number = Date.now()): string {
-  return isSameBerlinDay(ms, now) ? formatTime(ms) : `${formatDate(ms)}, ${formatTime(ms)}`;
+export function formatWhen(ms: number, locale: string, now: number = Date.now()): string {
+  return isSameBerlinDay(ms, now) ? formatTime(ms) : `${formatDate(ms, locale)}, ${formatTime(ms)}`;
 }
 
 /** Milliseconds → "3m 12s" (or "45s" under a minute). */

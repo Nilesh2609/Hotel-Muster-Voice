@@ -18,7 +18,7 @@ A **prototype** of an inbound AI phone receptionist for Hotel Rennschuh (Göttin
   4. A **live requests board**, plus a "free minutes used" meter
 - **Budget: €0.** Retell $10 signup credit (no card), Convex free tier, Vercel Hobby. Never add anything that costs money.
 - **Prototype only:** the only callers are Nilesh's own test calls. No real guest data.
-- Agent languages: German + English. App UI copy lives in `lib/copy.ts` so it can be switched to German before the demo.
+- Agent languages: German + English. App UI copy lives in `lib/copy.ts` in German (default) and English; the DE/EN switch in the menu picks one.
 - Builder: Nilesh (product designer, intermediate coder). Explain non-obvious choices in 1–2 lines.
 
 ### In scope
@@ -85,7 +85,7 @@ Browser (/ or /demo)
 7. **Times:** store UTC ms, display `Europe/Berlin` with `Intl.DateTimeFormat`. No manual offset maths. Dates as `dd.MM.yyyy` with weekday, times `HH:mm`.
 8. **Data minimisation:** store only the schema fields. Test data only. `admin.clearTestData` (internal) wipes everything after the demo.
 9. **Mobile-first and accessible:** min 44px tap targets, labels on all inputs, visible focus, status never by colour alone.
-10. All UI strings in `lib/copy.ts`.
+10. All UI strings in `lib/copy.ts`, in both German and English (same keys). Components read them with `useCopy()`.
 
 ---
 
@@ -165,6 +165,7 @@ app/
   api/retell/webhook/route.ts
 components/
   ConvexClientProvider.tsx
+  LanguageProvider.tsx        # DE/EN UI language (useCopy), saved per browser
   CallButton.tsx              # Retell browser SDK lives here only
   DashboardNav.tsx
   StatsBar.tsx
@@ -172,12 +173,15 @@ components/
   RequestCard.tsx
   CallsList.tsx
   MinutesMeter.tsx
+  AgentToggle.tsx             # AI receptionist on/off
+  LiveStatus.tsx
   ui/                         # shadcn
 convex/
   schema.ts
   lib/secret.ts
   requests.ts
   calls.ts
+  settings.ts
   admin.ts
 lib/
   copy.ts
@@ -277,3 +281,4 @@ lib/
 - 2026-10-30: Palette switched to the rennschuh.de brand colours (maroon `#720B03`, brick `#8F3D35`, rose tint `#FFF5F3`, slate text `#535862`), with a maroon header bar like the website. The call button stays green (start) / red (hang up) because callers recognise those everywhere.
 - 2026-10-30: Nilesh chose a **utilitarian** style over the rounded look: square corners, ink-on-paper (`#141414` on `#F3F2EE`), hairline rules, Geist + Geist Mono (Fraunces removed), numbered mono labels, big bold numbers, segmented credit gauge. Maroon `#720B03` from rennschuh.de is the only accent (header band, HR block, call button, urgent, live lamp). Call button is a maroon slab; hang-up is black.
 - 2026-10-30: Dashboard sizes reduced (title, stat numbers). Added an owner switch "AI receptionist: On/Off" (`components/AgentToggle.tsx`, Convex `settings`). Off = `/call` and `/demo` show a normal phone link to reception (`+49 551 900 90`, from rennschuh.de, in `lib/copy.ts`) instead of the AI web call; a call already running is not cut. This is a redirect link, not a Retell call transfer (still out of scope).
+- 2026-10-30: UI copy switched to German by default with a DE/EN switch in the menu (`components/LanguageProvider.tsx`, no i18n library). The choice is a per-browser preference in localStorage, not shared data; pages prerender in German. In English mode request types are English too (data like the summary stays as the agent wrote it). Dates show weekday names in the chosen language.

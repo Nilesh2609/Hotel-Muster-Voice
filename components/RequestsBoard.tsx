@@ -5,13 +5,14 @@ import { useEffect, useRef, useState } from "react";
 import { RequestCard } from "@/components/RequestCard";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
-import { copy } from "@/lib/copy";
+import { useCopy } from "@/components/LanguageProvider";
 
 type Filter = "new" | "done" | "all";
 const HIGHLIGHT_MS = 3000;
 
 /** Live list of requests (Convex pushes changes, no refresh). New arrivals glow for 3 s. */
 export function RequestsBoard() {
+  const copy = useCopy();
   const [filter, setFilter] = useState<Filter>("new");
   const requests = useQuery(api.requests.list, { status: filter });
   const highlighted = useNewArrivals(requests?.map((r) => r._id), filter);
