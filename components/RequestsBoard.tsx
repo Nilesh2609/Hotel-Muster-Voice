@@ -1,10 +1,8 @@
 "use client";
 
 import { useQuery } from "convex/react";
-import { Inbox } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { RequestCard } from "@/components/RequestCard";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { copy } from "@/lib/copy";
@@ -20,43 +18,44 @@ export function RequestsBoard() {
 
   return (
     <section aria-labelledby="board-title" className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="board-title" className="flex items-center gap-2 font-display text-2xl font-semibold">
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-foreground pb-3">
+        <h2 id="board-title" className="flex items-baseline gap-3 text-2xl font-bold tracking-tight">
+          <span aria-hidden className="label-mono text-muted-foreground">05</span>
           {copy.board.title}
           {requests !== undefined && (
-            <span className="rounded-full bg-primary/10 px-2.5 py-0.5 font-sans text-sm font-medium tabular-nums text-primary">
-              {requests.length}
+            <span className="font-mono text-base font-normal tabular-nums text-muted-foreground">
+              [{requests.length}]
             </span>
           )}
         </h2>
-        <Tabs value={filter} onValueChange={(value) => setFilter(value as Filter)}>
-          <TabsList className="h-auto rounded-full border bg-card p-1 shadow-xs">
-            {(["new", "done", "all"] as const).map((value) => (
-              <TabsTrigger
-                key={value}
-                value={value}
-                className="min-h-11 min-w-16 rounded-full px-4 data-[state=active]:bg-primary! data-[state=active]:text-primary-foreground! data-[state=active]:shadow-sm"
-              >
-                {copy.board.tabs[value]}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
+        {/* Plain toggle buttons: the pressed one is inverted (and announced as pressed). */}
+        <div role="group" aria-label={copy.board.filterLabel} className="flex border border-foreground">
+          {(["new", "done", "all"] as const).map((value, i) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={filter === value}
+              onClick={() => setFilter(value)}
+              className={`label-mono min-h-11 min-w-16 px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+                i > 0 ? "border-l border-foreground" : ""
+              } ${filter === value ? "bg-foreground font-semibold text-background" : "hover:bg-muted"}`}
+            >
+              {copy.board.tabs[value]}
+            </button>
+          ))}
+        </div>
       </div>
 
       {requests === undefined ? (
         <div className="space-y-3">
           <p className="sr-only">{copy.board.loading}</p>
           {[0, 1, 2].map((i) => (
-            <div key={i} aria-hidden className="h-44 animate-pulse rounded-2xl border bg-card" />
+            <div key={i} aria-hidden className="h-44 animate-pulse border border-border bg-card" />
           ))}
         </div>
       ) : requests.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed bg-card/60 px-6 py-14 text-center">
-          <span aria-hidden className="grid size-12 place-items-center rounded-full bg-muted text-muted-foreground">
-            <Inbox className="size-5" />
-          </span>
-          <p className="text-sm text-muted-foreground">{copy.board.empty}</p>
+        <div className="border border-dashed border-foreground/40 px-6 py-14 text-center">
+          <p className="label-mono text-muted-foreground">{copy.board.empty}</p>
         </div>
       ) : (
         <ul className="grid gap-4">

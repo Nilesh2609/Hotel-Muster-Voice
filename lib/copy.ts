@@ -66,6 +66,7 @@ export const copy = {
   board: {
     title: "Requests",
     tabs: { new: "New", done: "Done", all: "All" },
+    filterLabel: "Show requests",
     empty: "No requests yet. Make a test call.",
     loading: "Loading requests…",
   },

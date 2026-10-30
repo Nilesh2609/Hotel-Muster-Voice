@@ -1,25 +1,14 @@
 "use client";
 
 import { useMutation } from "convex/react";
-import { AlertTriangle, BedDouble, CalendarClock, CheckCircle2, Phone, PhoneCall, RotateCcw } from "lucide-react";
+import { AlertTriangle, Check, Phone, RotateCcw } from "lucide-react";
 import type { ReactNode } from "react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { api } from "@/convex/_generated/api";
 import type { Doc } from "@/convex/_generated/dataModel";
 import { copy } from "@/lib/copy";
 import { formatIsoDate, formatWhen } from "@/lib/time";
 
 const t = copy.request;
-
-// One icon and accent colour per request type, so cards are scannable at a glance
-// (the type is always written out too, never shown by colour alone).
-const typeStyle = {
-  room_booking: { icon: BedDouble, accent: "bg-primary", chip: "bg-brand-tint text-primary" },
-  change_cancel: { icon: CalendarClock, accent: "bg-muted-foreground", chip: "bg-secondary text-secondary-foreground" },
-  callback: { icon: PhoneCall, accent: "bg-sky-600", chip: "bg-sky-600/10 text-sky-700 dark:text-sky-300" },
-} as const;
 
 export function RequestCard({
   request,
@@ -30,88 +19,69 @@ export function RequestCard({
 }) {
   const setStatus = useMutation(api.requests.setStatus);
   const done = request.status === "done";
-  const style = typeStyle[request.type];
-  const TypeIcon = style.icon;
 
   return (
-    <Card
-      className={`relative gap-4 overflow-hidden rounded-2xl py-5 shadow-xs transition-all duration-700 hover:shadow-md ${
-        highlight ? "bg-brand-tint ring-2 ring-brand" : ""
-      } ${done ? "opacity-70" : ""}`}
+    <article
+      className={`border bg-card transition-colors duration-700 ${
+        highlight ? "border-primary bg-brand-tint outline-2 outline-primary" : "border-foreground"
+      } ${done ? "opacity-60" : ""}`}
     >
-      <span aria-hidden className={`absolute inset-y-0 left-0 w-1 ${request.urgent ? "bg-destructive" : style.accent}`} />
-      <CardHeader className="gap-3 px-5">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${style.chip}`}>
-            <TypeIcon aria-hidden className="size-3.5" />
-            {t.types[request.type]}
-          </span>
+      {/* Header strip: reference, type and flags in mono, like a form header. */}
+      <div className="label-mono flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-foreground px-4 py-2">
+        <span className="font-semibold">{request.reference}</span>
+        <span aria-hidden className="text-muted-foreground">/</span>
+        <span>{t.types[request.type]}</span>
+        <span aria-hidden className="text-muted-foreground">/</span>
+        <span title={request.language === "de" ? "Deutsch" : "English"}>{request.language.toUpperCase()}</span>
+        <span className="ml-auto flex items-center gap-2">
           {request.urgent && (
-            <Badge variant="destructive" className="py-1">
-              <AlertTriangle aria-hidden />
+            <span className="inline-flex items-center gap-1 bg-primary px-2 py-0.5 font-semibold text-primary-foreground">
+              <AlertTriangle aria-hidden className="size-3" />
               {t.urgent}
-            </Badge>
+            </span>
           )}
           {done && (
-            <Badge variant="outline" className="py-1 text-success">
-              <CheckCircle2 aria-hidden />
+            <span className="inline-flex items-center gap-1 border border-foreground px-2 py-0.5">
+              <Check aria-hidden className="size-3" />
               {t.done}
-            </Badge>
+            </span>
           )}
-          <Badge variant="outline" className="py-1" title={request.language === "de" ? "Deutsch" : "English"}>
-            {request.language.toUpperCase()}
-          </Badge>
-          <span className="ml-auto rounded-md bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground">
-            {request.reference}
-          </span>
-        </div>
-        <div className="flex items-center gap-3">
-          <span
-            aria-hidden
-            className="grid size-11 shrink-0 place-items-center rounded-full bg-secondary font-display text-base font-semibold text-secondary-foreground"
+        </span>
+      </div>
+
+      <div className="space-y-4 p-4">
+        <div>
+          <h3 className="text-xl font-bold tracking-tight">{request.guestName}</h3>
+          <a
+            href={`tel:${request.phone}`}
+            className="inline-flex min-h-11 items-center gap-1.5 font-mono text-sm underline decoration-1 underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
+            aria-label={`${t.callPhone} ${request.phone}`}
           >
-            {initials(request.guestName)}
-          </span>
-          <div className="min-w-0">
-            <h3 className="truncate font-display text-lg font-semibold">{request.guestName}</h3>
-            <a
-              href={`tel:${request.phone}`}
-              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
-              aria-label={`${t.callPhone} ${request.phone}`}
-            >
-              <Phone aria-hidden className="size-3.5" />
-              {request.phone}
-            </a>
-          </div>
+            <Phone aria-hidden className="size-3.5" />
+            {request.phone}
+          </a>
         </div>
-      </CardHeader>
-
-      <CardContent className="space-y-4 px-5">
-        <p className="rounded-xl bg-muted/70 px-4 py-3 text-sm leading-relaxed">{request.summary}</p>
+        <p className="border-l-2 border-primary pl-3 text-sm leading-relaxed">{request.summary}</p>
         <TypeFields request={request} />
-      </CardContent>
+      </div>
 
-      <CardFooter className="flex items-center justify-between gap-3 border-t px-5 pt-4 [.border-t]:pt-4">
-        <span className="text-xs text-muted-foreground">
+      <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-2">
+        <span className="label-mono text-muted-foreground">
           {t.created} {formatWhen(request.createdAt)}
         </span>
-        <Button
-          variant={done ? "outline" : "default"}
-          className="min-h-11 rounded-full px-5"
+        <button
+          type="button"
+          className={`label-mono inline-flex min-h-11 items-center gap-2 border border-foreground px-4 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+            done ? "hover:bg-muted" : "bg-foreground text-background hover:border-primary hover:bg-primary"
+          }`}
           onClick={() => setStatus({ id: request._id, status: done ? "new" : "done" })}
         >
-          {done ? <RotateCcw aria-hidden /> : <CheckCircle2 aria-hidden />}
+          {done ? <RotateCcw aria-hidden className="size-3.5" /> : <Check aria-hidden className="size-3.5" />}
           {done ? t.reopen : t.markDone}
-        </Button>
-      </CardFooter>
-    </Card>
+        </button>
+      </div>
+    </article>
   );
-}
-
-function initials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  const letters = parts.length > 1 ? parts[0][0] + parts[parts.length - 1][0] : (parts[0] ?? "?").slice(0, 2);
-  return letters.toUpperCase();
 }
 
 function TypeFields({ request: r }: { request: Doc<"requests"> }) {
@@ -140,10 +110,10 @@ function TypeFields({ request: r }: { request: Doc<"requests"> }) {
 
   if (rows.length === 0) return null;
   return (
-    <dl className="grid grid-cols-1 gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+    <dl className="grid grid-cols-1 border-t border-border text-sm sm:grid-cols-2">
       {rows.map(([label, value]) => (
-        <div key={label} className="min-w-0">
-          <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</dt>
+        <div key={label} className="min-w-0 border-b border-border py-2 sm:odd:pr-4 sm:even:border-l sm:even:pl-4">
+          <dt className="label-mono text-muted-foreground">{label}</dt>
           <dd className="mt-0.5 break-words font-medium">{value}</dd>
         </div>
       ))}

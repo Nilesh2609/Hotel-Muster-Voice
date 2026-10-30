@@ -1,6 +1,6 @@
 "use client";
 
-import { Phone, PhoneOff } from "lucide-react";
+import { ArrowRight, Phone, PhoneOff } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { RetellClient, WebCallSession } from "retell-client-js-sdk";
 import { copy } from "@/lib/copy";
@@ -105,63 +105,50 @@ export function CallButton() {
       : copy.call.start;
 
   return (
-    <div className="flex flex-col items-center gap-6 text-center">
+    <div className="flex flex-col gap-4">
+      {/* Status readout: lamp + text, so the state never depends on colour alone. */}
       <p
         role="status"
         aria-live="polite"
-        className={`inline-flex min-h-8 items-center gap-2 rounded-full px-3.5 py-1 text-sm font-medium tabular-nums ${
-          phase === "live"
-            ? "bg-success/10 text-success"
-            : phase === "connecting"
-              ? "bg-brand-tint text-brand"
-              : "bg-muted text-muted-foreground"
-        }`}
+        className="label-mono flex min-h-8 items-center justify-between gap-3 border-y border-foreground py-1.5 tabular-nums"
       >
-        {inCall && (
-          <span aria-hidden className="relative flex size-2">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-current opacity-60" />
-            <span className="relative inline-flex size-2 rounded-full bg-current" />
-          </span>
-        )}
-        {statusText}
+        <span className="flex items-center gap-2 font-semibold">
+          <span
+            aria-hidden
+            className={`size-2.5 ${
+              phase === "live" ? "animate-lamp bg-primary" : phase === "connecting" ? "animate-lamp bg-foreground" : "bg-muted-foreground/40"
+            }`}
+          />
+          {statusText}
+        </span>
+        <span aria-hidden className="text-muted-foreground">
+          {copy.call.languages}
+        </span>
       </p>
 
-      {/* Big round button: the whole column (circle + label) is one tap target. */}
       <button
         type="button"
         onClick={inCall ? endCall : startCall}
-        className="group flex flex-col items-center gap-3 rounded-3xl p-2 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60"
+        className={`group flex min-h-20 w-full items-center justify-between gap-4 px-5 text-left text-lg font-bold tracking-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:text-xl ${
+          inCall
+            ? "bg-foreground text-background hover:bg-foreground/85"
+            : "bg-primary text-primary-foreground hover:bg-foreground"
+        }`}
       >
-        <span className="relative grid size-28 place-items-center">
-          {inCall && (
-            <>
-              <span aria-hidden className={`animate-call-ring absolute inset-0 rounded-full ${phase === "live" ? "bg-success" : "bg-brand"}`} />
-              <span
-                aria-hidden
-                className={`animate-call-ring absolute inset-0 rounded-full [animation-delay:1.1s] ${phase === "live" ? "bg-success" : "bg-brand"}`}
-              />
-            </>
-          )}
-          <span
-            className={`relative grid size-28 place-items-center rounded-full text-white shadow-lg transition-transform duration-200 group-hover:scale-105 group-active:scale-95 ${
-              inCall
-                ? "bg-linear-to-b from-red-500 to-red-700 shadow-red-700/30"
-                : "bg-linear-to-b from-emerald-500 to-emerald-700 shadow-emerald-700/30"
-            }`}
-          >
-            {inCall ? <PhoneOff aria-hidden className="size-10" /> : <Phone aria-hidden className="size-10" />}
-          </span>
+        <span className="flex items-center gap-3">
+          {inCall ? <PhoneOff aria-hidden className="size-6" /> : <Phone aria-hidden className="size-6" />}
+          {label}
         </span>
-        <span className="text-lg font-semibold">{label}</span>
+        <ArrowRight aria-hidden className="size-6 transition-transform group-hover:translate-x-1" />
       </button>
 
       {error && (
-        <p role="alert" className="max-w-sm rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive">
+        <p role="alert" className="border-l-2 border-primary pl-3 text-sm font-medium text-primary">
           {copy.call[error]}
         </p>
       )}
 
-      <div className="max-w-sm space-y-1 text-sm text-muted-foreground">
+      <div className="space-y-1 font-mono text-xs leading-relaxed text-muted-foreground">
         <p>{copy.call.aiNote}</p>
         <p>{copy.call.speakerTip}</p>
       </div>

@@ -13,38 +13,43 @@ const links = [
 export function DashboardNav() {
   const pathname = usePathname();
   return (
-    <header className="sticky top-0 z-20 bg-primary text-primary-foreground shadow-md">
-      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2">
+    <header className="sticky top-0 z-20 border-b border-foreground bg-background">
+      {/* Maroon band: the one brand colour, as on rennschuh.de. */}
+      <div aria-hidden className="h-1.5 bg-primary" />
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2">
         <Link
           href="/"
-          className="flex min-h-11 items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-primary-foreground"
+          className="flex min-h-11 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           <span
             aria-hidden
-            className="grid size-9 place-items-center rounded-full bg-primary-foreground font-display text-sm font-semibold tracking-tight text-primary shadow-sm"
+            className="grid size-10 place-items-center bg-primary text-sm font-bold tracking-tight text-primary-foreground"
           >
             HR
           </span>
           <span className="flex flex-col leading-tight">
-            <span className="font-display text-base font-semibold">{copy.hotelName}</span>
-            <span className="text-xs text-primary-foreground/75">{copy.nav.tagline}</span>
+            <span className="text-base font-bold tracking-tight">{copy.hotelName}</span>
+            <span className="label-mono text-muted-foreground">{copy.nav.tagline}</span>
           </span>
         </Link>
         <nav aria-label={copy.nav.label}>
-          <ul className="flex gap-1 rounded-full bg-black/15 p-1">
-            {links.map(({ href, label }) => {
+          <ul className="flex">
+            {links.map(({ href, label }, i) => {
               const active = pathname === href;
               return (
                 <li key={href}>
                   <Link
                     href={href}
                     aria-current={active ? "page" : undefined}
-                    className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary-foreground ${
+                    className={`label-mono inline-flex min-h-11 items-center gap-2 border-b-2 px-3 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring ${
                       active
-                        ? "bg-primary-foreground text-primary shadow-sm"
-                        : "text-primary-foreground/85 hover:bg-white/10 hover:text-primary-foreground"
+                        ? "border-primary font-semibold text-foreground"
+                        : "border-transparent text-muted-foreground hover:text-foreground"
                     }`}
                   >
+                    <span aria-hidden className="text-muted-foreground">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                     {label}
                   </Link>
                 </li>

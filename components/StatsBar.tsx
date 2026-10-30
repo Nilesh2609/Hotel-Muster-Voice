@@ -1,7 +1,6 @@
 "use client";
 
 import { useQuery } from "convex/react";
-import { AlertTriangle, Clock, Inbox, PhoneIncoming, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { api } from "@/convex/_generated/api";
 import { copy } from "@/lib/copy";
@@ -15,40 +14,40 @@ export function StatsBar() {
 
   const now = useNow();
   const urgent = open?.filter((r) => r.urgent).length;
-  const stats: { label: string; value: number | undefined; icon: LucideIcon; tone: string }[] = [
-    { label: copy.stats.open, value: open?.length, icon: Inbox, tone: "bg-primary/10 text-primary" },
-    {
-      label: copy.stats.urgent,
-      value: urgent,
-      icon: AlertTriangle,
-      tone: urgent ? "bg-destructive/10 text-destructive" : "bg-muted text-muted-foreground",
-    },
+  const stats = [
+    { label: copy.stats.open, value: open?.length },
+    // Urgent turns maroon only when there is something urgent; the label says what it is.
+    { label: copy.stats.urgent, value: urgent, accent: !!urgent },
     {
       label: copy.stats.callsToday,
       value:
         now === null
           ? undefined
           : calls?.filter((call) => isSameBerlinDay(call.startedAt ?? call.updatedAt, now)).length,
-      icon: PhoneIncoming,
-      tone: "bg-success/10 text-success",
     },
-    { label: copy.stats.minutes, value: usage?.totalMinutes, icon: Clock, tone: "bg-brand-tint text-brand" },
+    { label: copy.stats.minutes, value: usage?.totalMinutes },
   ];
 
   return (
-    <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-      {stats.map(({ label, value, icon: Icon, tone }) => (
+    <dl className="grid grid-cols-2 border-y border-foreground sm:grid-cols-4">
+      {stats.map(({ label, value, accent }, i) => (
         <div
           key={label}
-          className="flex flex-col gap-3 rounded-2xl border bg-card p-4 shadow-xs transition-shadow hover:shadow-md sm:p-5"
+          className={`flex flex-col-reverse justify-between gap-6 border-border p-4 sm:p-5 ${
+            i % 2 === 1 ? "border-l" : ""
+          } ${i >= 2 ? "border-t sm:border-t-0" : ""} ${i === 2 ? "sm:border-l" : ""}`}
         >
-          <span aria-hidden className={`grid size-9 place-items-center rounded-xl ${tone}`}>
-            <Icon className="size-4.5" />
-          </span>
-          <div className="flex flex-col-reverse">
-            <dt className="text-sm text-muted-foreground">{label}</dt>
-            <dd className="font-display text-3xl font-semibold tabular-nums">{value ?? "–"}</dd>
-          </div>
+          <dt className="label-mono text-muted-foreground">
+            <span aria-hidden>{String(i + 1).padStart(2, "0")} / </span>
+            {label}
+          </dt>
+          <dd
+            className={`text-5xl font-bold tracking-tighter tabular-nums sm:text-6xl ${
+              accent ? "text-primary" : ""
+            }`}
+          >
+            {value ?? "–"}
+          </dd>
         </div>
       ))}
     </dl>

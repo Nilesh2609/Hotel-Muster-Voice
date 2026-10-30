@@ -8,7 +8,6 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-fraunces);
   --color-brand: var(--brand);
   --color-brand-tint: var(--brand-tint);
   --color-success: var(--success);
@@ -55,79 +54,80 @@ body {
 }
 
 :root {
-  /* Brand colours from rennschuh.de: maroon #720B03, brick #8F3D35, rose tint #FFF5F3, slate text #535862. */
-  --background: #fbfaf9;
-  --foreground: #2a2c31;
-  --card: #ffffff;
-  --card-foreground: #2a2c31;
-  --popover: #ffffff;
-  --popover-foreground: #2a2c31;
+  /* Utilitarian: ink on paper, hairline rules, square corners. One accent: the
+     rennschuh.de maroon #720B03. Slate #535862 is the website's text colour. */
+  --background: #f3f2ee;
+  --foreground: #141414;
+  --card: #fbfbf9;
+  --card-foreground: #141414;
+  --popover: #fbfbf9;
+  --popover-foreground: #141414;
   --primary: #720b03;
   --primary-foreground: #ffffff;
-  --secondary: #f3f1f0;
-  --secondary-foreground: #3a3d43;
-  --muted: #f3f1f0;
+  --secondary: #e7e5df;
+  --secondary-foreground: #141414;
+  --muted: #e7e5df;
   --muted-foreground: #535862;
-  --accent: #fff5f3;
-  --accent-foreground: #730c03;
-  --destructive: #d92d20;
-  --border: #e7e2e0;
-  --input: #d0d0d0;
-  --ring: #8f3d35;
-  --brand: #8f3d35;
-  --brand-tint: #fff5f3;
-  --success: oklch(0.55 0.13 155);
+  --accent: #e7e5df;
+  --accent-foreground: #141414;
+  --destructive: #720b03;
+  --border: #d3d0c8;
+  --input: #141414;
+  --ring: #141414;
+  --brand: #720b03;
+  --brand-tint: #f6e7e4;
+  --success: #1f6b45;
   --chart-1: #720b03;
-  --chart-2: #8f3d35;
-  --chart-3: oklch(0.55 0.13 155);
-  --chart-4: #535862;
-  --chart-5: #d92d20;
-  --radius: 0.875rem;
-  --sidebar: #f8f6f5;
-  --sidebar-foreground: #2a2c31;
+  --chart-2: #141414;
+  --chart-3: #535862;
+  --chart-4: #8f3d35;
+  --chart-5: #d3d0c8;
+  --radius: 0rem;
+  --sidebar: #f3f2ee;
+  --sidebar-foreground: #141414;
   --sidebar-primary: #720b03;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #fff5f3;
-  --sidebar-accent-foreground: #730c03;
-  --sidebar-border: #e7e2e0;
-  --sidebar-ring: #8f3d35;
+  --sidebar-accent: #e7e5df;
+  --sidebar-accent-foreground: #141414;
+  --sidebar-border: #d3d0c8;
+  --sidebar-ring: #141414;
 }
 
 .dark {
-  --background: #1a1516;
-  --foreground: #f5f0ef;
-  --card: #231c1d;
-  --card-foreground: #f5f0ef;
-  --popover: #231c1d;
-  --popover-foreground: #f5f0ef;
-  --primary: #e8a59c;
-  --primary-foreground: #3a0702;
-  --secondary: #2e2526;
-  --secondary-foreground: #f5f0ef;
-  --muted: #2e2526;
-  --muted-foreground: #b7adab;
-  --accent: #3a2422;
-  --accent-foreground: #f5f0ef;
-  --destructive: #f26b5e;
-  --border: rgb(255 255 255 / 10%);
-  --input: rgb(255 255 255 / 15%);
-  --ring: #c46a60;
-  --brand: #c46a60;
-  --brand-tint: #3a2422;
-  --success: oklch(0.72 0.14 155);
-  --chart-1: #e8a59c;
-  --chart-2: #c46a60;
-  --chart-3: oklch(0.72 0.14 155);
-  --chart-4: #b7adab;
-  --chart-5: #f26b5e;
-  --sidebar: #231c1d;
-  --sidebar-foreground: #f5f0ef;
-  --sidebar-primary: #e8a59c;
-  --sidebar-primary-foreground: #3a0702;
-  --sidebar-accent: #3a2422;
-  --sidebar-accent-foreground: #f5f0ef;
-  --sidebar-border: rgb(255 255 255 / 10%);
-  --sidebar-ring: #c46a60;
+  --background: #121212;
+  --foreground: #f0efeb;
+  --card: #1a1a1a;
+  --card-foreground: #f0efeb;
+  --popover: #1a1a1a;
+  --popover-foreground: #f0efeb;
+  --primary: #d9594c;
+  --primary-foreground: #121212;
+  --secondary: #262626;
+  --secondary-foreground: #f0efeb;
+  --muted: #262626;
+  --muted-foreground: #a9a8a3;
+  --accent: #262626;
+  --accent-foreground: #f0efeb;
+  --destructive: #d9594c;
+  --border: #33322f;
+  --input: #f0efeb;
+  --ring: #f0efeb;
+  --brand: #d9594c;
+  --brand-tint: #2a1715;
+  --success: #5fbf8a;
+  --chart-1: #d9594c;
+  --chart-2: #f0efeb;
+  --chart-3: #a9a8a3;
+  --chart-4: #c46a60;
+  --chart-5: #33322f;
+  --sidebar: #121212;
+  --sidebar-foreground: #f0efeb;
+  --sidebar-primary: #d9594c;
+  --sidebar-primary-foreground: #121212;
+  --sidebar-accent: #262626;
+  --sidebar-accent-foreground: #f0efeb;
+  --sidebar-border: #33322f;
+  --sidebar-ring: #f0efeb;
 }
 
 @layer base {
@@ -139,27 +139,26 @@ body {
   }
 }
 
-/* Soft brand glow behind every page. */
-.bg-paper {
-  background-image:
-    radial-gradient(60rem 30rem at 85% -10%, color-mix(in oklch, var(--brand) 9%, transparent), transparent 70%),
-    radial-gradient(50rem 30rem at -10% 10%, color-mix(in oklch, var(--primary) 6%, transparent), transparent 70%);
-  background-attachment: fixed;
+/* Small mono label used for section numbers and metadata. */
+.label-mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-/* Expanding rings around the call button while a call is live. */
-@keyframes call-ring {
-  0% { transform: scale(1); opacity: 0.45; }
-  100% { transform: scale(1.75); opacity: 0; }
+/* Square "live" indicator that blinks like a status lamp. */
+@keyframes lamp {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0.2; }
 }
-.animate-call-ring {
-  animation: call-ring 2.2s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+.animate-lamp {
+  animation: lamp 1.2s steps(1, end) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-call-ring,
-  .animate-pulse,
-  .animate-ping {
+  .animate-lamp,
+  .animate-pulse {
     animation: none;
   }
 }
