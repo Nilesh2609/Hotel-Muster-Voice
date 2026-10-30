@@ -33,21 +33,21 @@ export function DashboardNav() {
           </span>
         </Link>
         <nav aria-label={copy.nav.label}>
-          <ul className="flex">
+          <ul className="flex border border-foreground">
             {links.map(({ href, label }, i) => {
               const active = pathname === href;
               return (
-                <li key={href}>
+                <li key={href} className={i > 0 ? "border-l border-foreground" : ""}>
                   <Link
                     href={href}
                     aria-current={active ? "page" : undefined}
-                    className={`label-mono inline-flex min-h-11 items-center gap-2 border-b-2 px-3 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring ${
+                    className={`label-mono inline-flex min-h-11 items-center gap-2 px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-4 ${
                       active
-                        ? "border-primary font-semibold text-foreground"
-                        : "border-transparent text-muted-foreground hover:text-foreground"
+                        ? "bg-primary font-semibold text-primary-foreground"
+                        : "text-foreground hover:bg-muted"
                     }`}
                   >
-                    <span aria-hidden className="text-muted-foreground">
+                    <span aria-hidden className={active ? "text-primary-foreground/70" : "text-muted-foreground"}>
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     {label}
