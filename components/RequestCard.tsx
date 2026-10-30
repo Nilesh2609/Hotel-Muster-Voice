@@ -16,8 +16,8 @@ const t = copy.request;
 // One icon and accent colour per request type, so cards are scannable at a glance
 // (the type is always written out too, never shown by colour alone).
 const typeStyle = {
-  room_booking: { icon: BedDouble, accent: "bg-primary", chip: "bg-primary/10 text-primary" },
-  change_cancel: { icon: CalendarClock, accent: "bg-brass", chip: "bg-brass/15 text-brass-foreground" },
+  room_booking: { icon: BedDouble, accent: "bg-primary", chip: "bg-brand-tint text-primary" },
+  change_cancel: { icon: CalendarClock, accent: "bg-muted-foreground", chip: "bg-secondary text-secondary-foreground" },
   callback: { icon: PhoneCall, accent: "bg-sky-600", chip: "bg-sky-600/10 text-sky-700 dark:text-sky-300" },
 } as const;
 
@@ -36,7 +36,7 @@ export function RequestCard({
   return (
     <Card
       className={`relative gap-4 overflow-hidden rounded-2xl py-5 shadow-xs transition-all duration-700 hover:shadow-md ${
-        highlight ? "bg-amber-50 ring-2 ring-brass dark:bg-amber-950/40" : ""
+        highlight ? "bg-brand-tint ring-2 ring-brand" : ""
       } ${done ? "opacity-70" : ""}`}
     >
       <span aria-hidden className={`absolute inset-y-0 left-0 w-1 ${request.urgent ? "bg-destructive" : style.accent}`} />

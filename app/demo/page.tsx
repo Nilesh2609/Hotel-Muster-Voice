@@ -20,7 +20,7 @@ export default function DemoPage() {
               <li key={step} className="flex items-start gap-3 text-sm">
                 <span
                   aria-hidden
-                  className="grid size-7 shrink-0 place-items-center rounded-full bg-brass/15 font-display font-semibold text-brass-foreground"
+                  className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-tint font-display font-semibold text-primary"
                 >
                   {i + 1}
                 </span>

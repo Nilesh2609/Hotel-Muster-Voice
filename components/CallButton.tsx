@@ -113,7 +113,7 @@ export function CallButton() {
           phase === "live"
             ? "bg-success/10 text-success"
             : phase === "connecting"
-              ? "bg-brass/15 text-brass-foreground"
+              ? "bg-brand-tint text-brand"
               : "bg-muted text-muted-foreground"
         }`}
       >
@@ -135,10 +135,10 @@ export function CallButton() {
         <span className="relative grid size-28 place-items-center">
           {inCall && (
             <>
-              <span aria-hidden className={`animate-call-ring absolute inset-0 rounded-full ${phase === "live" ? "bg-success" : "bg-brass"}`} />
+              <span aria-hidden className={`animate-call-ring absolute inset-0 rounded-full ${phase === "live" ? "bg-success" : "bg-brand"}`} />
               <span
                 aria-hidden
-                className={`animate-call-ring absolute inset-0 rounded-full [animation-delay:1.1s] ${phase === "live" ? "bg-success" : "bg-brass"}`}
+                className={`animate-call-ring absolute inset-0 rounded-full [animation-delay:1.1s] ${phase === "live" ? "bg-success" : "bg-brand"}`}
               />
             </>
           )}

@@ -32,7 +32,7 @@ export function StatsBar() {
       icon: PhoneIncoming,
       tone: "bg-success/10 text-success",
     },
-    { label: copy.stats.minutes, value: usage?.totalMinutes, icon: Clock, tone: "bg-brass/15 text-brass-foreground" },
+    { label: copy.stats.minutes, value: usage?.totalMinutes, icon: Clock, tone: "bg-brand-tint text-brand" },
   ];
 
   return (

@@ -269,3 +269,4 @@ lib/
 - 2026-10-26: Tasks 4 and 5 verified live: a web call from Nilesh's phone reached the agent and the call was logged in Convex `calls` via the webhook.
 - 2026-10-26: At Nilesh's request `/` became an owner dashboard (monitor + mark requests done/reopen); the call page moved to `/call`. Still no login (test data only); staff login is a pilot prerequisite.
 - 2026-10-30: Visual redesign for the demo: warm hotel palette (ivory, forest green, brass) in `app/globals.css`, Fraunces serif for headings (via `next/font`, no new dependency), round pulsing call button, request cards with type icon + accent strip (type always written out too). No behaviour or data changes.
+- 2026-10-30: Palette switched to the rennschuh.de brand colours (maroon `#720B03`, brick `#8F3D35`, rose tint `#FFF5F3`, slate text `#535862`), with a maroon header bar like the website. The call button stays green (start) / red (hang up) because callers recognise those everywhere.

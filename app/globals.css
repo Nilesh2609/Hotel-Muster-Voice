@@ -9,8 +9,8 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-fraunces);
-  --color-brass: var(--brass);
-  --color-brass-foreground: var(--brass-foreground);
+  --color-brand: var(--brand);
+  --color-brand-tint: var(--brand-tint);
   --color-success: var(--success);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -55,79 +55,79 @@ body {
 }
 
 :root {
-  /* Warm boutique-hotel palette: ivory paper, deep forest green, brass accents. */
-  --background: oklch(0.982 0.008 85);
-  --foreground: oklch(0.22 0.02 160);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.02 160);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.02 160);
-  --primary: oklch(0.36 0.06 165);
-  --primary-foreground: oklch(0.985 0.01 90);
-  --secondary: oklch(0.95 0.015 85);
-  --secondary-foreground: oklch(0.3 0.03 160);
-  --muted: oklch(0.955 0.012 85);
-  --muted-foreground: oklch(0.5 0.02 150);
-  --accent: oklch(0.94 0.02 150);
-  --accent-foreground: oklch(0.3 0.05 165);
-  --destructive: oklch(0.55 0.2 27);
-  --border: oklch(0.91 0.015 85);
-  --input: oklch(0.9 0.015 85);
-  --ring: oklch(0.6 0.08 165);
-  --brass: oklch(0.72 0.11 75);
-  --brass-foreground: oklch(0.32 0.06 60);
+  /* Brand colours from rennschuh.de: maroon #720B03, brick #8F3D35, rose tint #FFF5F3, slate text #535862. */
+  --background: #fbfaf9;
+  --foreground: #2a2c31;
+  --card: #ffffff;
+  --card-foreground: #2a2c31;
+  --popover: #ffffff;
+  --popover-foreground: #2a2c31;
+  --primary: #720b03;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f1f0;
+  --secondary-foreground: #3a3d43;
+  --muted: #f3f1f0;
+  --muted-foreground: #535862;
+  --accent: #fff5f3;
+  --accent-foreground: #730c03;
+  --destructive: #d92d20;
+  --border: #e7e2e0;
+  --input: #d0d0d0;
+  --ring: #8f3d35;
+  --brand: #8f3d35;
+  --brand-tint: #fff5f3;
   --success: oklch(0.55 0.13 155);
-  --chart-1: oklch(0.36 0.06 165);
-  --chart-2: oklch(0.72 0.11 75);
+  --chart-1: #720b03;
+  --chart-2: #8f3d35;
   --chart-3: oklch(0.55 0.13 155);
-  --chart-4: oklch(0.6 0.08 230);
-  --chart-5: oklch(0.55 0.2 27);
+  --chart-4: #535862;
+  --chart-5: #d92d20;
   --radius: 0.875rem;
-  --sidebar: oklch(0.97 0.01 85);
-  --sidebar-foreground: oklch(0.22 0.02 160);
-  --sidebar-primary: oklch(0.36 0.06 165);
-  --sidebar-primary-foreground: oklch(0.985 0.01 90);
-  --sidebar-accent: oklch(0.94 0.02 150);
-  --sidebar-accent-foreground: oklch(0.3 0.05 165);
-  --sidebar-border: oklch(0.91 0.015 85);
-  --sidebar-ring: oklch(0.6 0.08 165);
+  --sidebar: #f8f6f5;
+  --sidebar-foreground: #2a2c31;
+  --sidebar-primary: #720b03;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fff5f3;
+  --sidebar-accent-foreground: #730c03;
+  --sidebar-border: #e7e2e0;
+  --sidebar-ring: #8f3d35;
 }
 
 .dark {
-  --background: oklch(0.18 0.015 165);
-  --foreground: oklch(0.96 0.01 85);
-  --card: oklch(0.22 0.018 165);
-  --card-foreground: oklch(0.96 0.01 85);
-  --popover: oklch(0.22 0.018 165);
-  --popover-foreground: oklch(0.96 0.01 85);
-  --primary: oklch(0.78 0.08 160);
-  --primary-foreground: oklch(0.2 0.03 165);
-  --secondary: oklch(0.28 0.02 165);
-  --secondary-foreground: oklch(0.96 0.01 85);
-  --muted: oklch(0.27 0.018 165);
-  --muted-foreground: oklch(0.72 0.02 120);
-  --accent: oklch(0.3 0.03 165);
-  --accent-foreground: oklch(0.96 0.01 85);
-  --destructive: oklch(0.7 0.19 22);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.6 0.08 165);
-  --brass: oklch(0.78 0.11 78);
-  --brass-foreground: oklch(0.88 0.08 80);
+  --background: #1a1516;
+  --foreground: #f5f0ef;
+  --card: #231c1d;
+  --card-foreground: #f5f0ef;
+  --popover: #231c1d;
+  --popover-foreground: #f5f0ef;
+  --primary: #e8a59c;
+  --primary-foreground: #3a0702;
+  --secondary: #2e2526;
+  --secondary-foreground: #f5f0ef;
+  --muted: #2e2526;
+  --muted-foreground: #b7adab;
+  --accent: #3a2422;
+  --accent-foreground: #f5f0ef;
+  --destructive: #f26b5e;
+  --border: rgb(255 255 255 / 10%);
+  --input: rgb(255 255 255 / 15%);
+  --ring: #c46a60;
+  --brand: #c46a60;
+  --brand-tint: #3a2422;
   --success: oklch(0.72 0.14 155);
-  --chart-1: oklch(0.78 0.08 160);
-  --chart-2: oklch(0.78 0.11 78);
+  --chart-1: #e8a59c;
+  --chart-2: #c46a60;
   --chart-3: oklch(0.72 0.14 155);
-  --chart-4: oklch(0.7 0.08 230);
-  --chart-5: oklch(0.7 0.19 22);
-  --sidebar: oklch(0.22 0.018 165);
-  --sidebar-foreground: oklch(0.96 0.01 85);
-  --sidebar-primary: oklch(0.78 0.08 160);
-  --sidebar-primary-foreground: oklch(0.2 0.03 165);
-  --sidebar-accent: oklch(0.3 0.03 165);
-  --sidebar-accent-foreground: oklch(0.96 0.01 85);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.6 0.08 165);
+  --chart-4: #b7adab;
+  --chart-5: #f26b5e;
+  --sidebar: #231c1d;
+  --sidebar-foreground: #f5f0ef;
+  --sidebar-primary: #e8a59c;
+  --sidebar-primary-foreground: #3a0702;
+  --sidebar-accent: #3a2422;
+  --sidebar-accent-foreground: #f5f0ef;
+  --sidebar-border: rgb(255 255 255 / 10%);
+  --sidebar-ring: #c46a60;
 }
 
 @layer base {
@@ -142,8 +142,8 @@ body {
 /* Soft brand glow behind every page. */
 .bg-paper {
   background-image:
-    radial-gradient(60rem 30rem at 85% -10%, color-mix(in oklch, var(--brass) 14%, transparent), transparent 70%),
-    radial-gradient(50rem 30rem at -10% 10%, color-mix(in oklch, var(--primary) 10%, transparent), transparent 70%);
+    radial-gradient(60rem 30rem at 85% -10%, color-mix(in oklch, var(--brand) 9%, transparent), transparent 70%),
+    radial-gradient(50rem 30rem at -10% 10%, color-mix(in oklch, var(--primary) 6%, transparent), transparent 70%);
   background-attachment: fixed;
 }
 

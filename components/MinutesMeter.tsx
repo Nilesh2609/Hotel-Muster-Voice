@@ -24,7 +24,7 @@ export function MinutesMeter() {
     >
       <div className="flex items-center justify-between gap-3">
         <h2 id="meter-title" className="flex items-center gap-2 text-sm font-medium">
-          <Sparkles aria-hidden className="size-4 text-brass" />
+          <Sparkles aria-hidden className="size-4 text-brand" />
           {m.title}
         </h2>
         <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground">
@@ -41,7 +41,7 @@ export function MinutesMeter() {
         className={`mt-3 h-2.5 bg-muted ${
           warn
             ? "[&>[data-slot=progress-indicator]]:bg-amber-500"
-            : "[&>[data-slot=progress-indicator]]:bg-linear-to-r [&>[data-slot=progress-indicator]]:from-primary [&>[data-slot=progress-indicator]]:to-brass"
+            : "[&>[data-slot=progress-indicator]]:bg-linear-to-r [&>[data-slot=progress-indicator]]:from-primary [&>[data-slot=progress-indicator]]:to-brand"
         }`}
       />
       <p className="mt-2 text-xs text-muted-foreground tabular-nums">
