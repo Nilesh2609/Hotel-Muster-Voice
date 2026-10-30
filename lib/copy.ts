@@ -6,14 +6,14 @@ const en = {
   locale: "en-GB",
   appName: "Rennschuh Voice",
   hotelName: "Hotel Rennschuh",
-  // The hotel's normal reception line (rennschuh.de). Used when the AI is switched off.
+  // The hotel's normal reception line (rennschuh.de). Used when automatic answering is off.
   receptionPhone: "+4955190090",
   receptionPhoneDisplay: "+49 551 900 90",
 
   home: {
-    title: "Hotel Rennschuh: AI receptionist prototype",
+    title: "Hotel Rennschuh: phone reception prototype",
     intro:
-      "Call the hotel from your browser and speak with its AI assistant in German or English.",
+      "Call the hotel straight from your browser, in German or English.",
     location: "Reception · Göttingen",
   },
 
@@ -25,33 +25,33 @@ const en = {
     connecting: "Connecting…",
     live: "Connected",
     ended: "Call ended",
-    aiNote: "You'll speak with an AI assistant. Test prototype.",
+    aiNote: "Test version.",
     speakerTip: "Tip: turn your volume up or use speaker mode.",
     languages: "Deutsch · English",
     micBlocked:
       "Microphone access is blocked. Allow the microphone for this site in your browser settings (the lock or settings icon next to the address), then call again.",
     noMic: "No microphone found. Connect a microphone or headset and call again.",
-    notConfigured: "Calling isn't set up yet: the Retell public key or agent ID is missing.",
+    notConfigured: "Calling isn't set up yet.",
     failed: "The call couldn't connect. Please check your internet connection and try again.",
     aiOff: "Reception",
     callReception: "Call reception",
-    aiOffNote: "The AI receptionist is off right now. Your call goes straight to the reception desk.",
+    aiOffNote: "Your call goes straight to the reception desk.",
   },
 
   agent: {
-    title: "AI receptionist",
+    title: "Automatic answering",
     on: "On",
     off: "Off",
-    onHint: "The AI answers every call.",
+    onHint: "Every call is answered and noted for you.",
     offHint: "All calls go to the reception desk:",
-    turnOff: "Turn the AI receptionist off",
-    turnOn: "Turn the AI receptionist on",
+    turnOff: "Turn automatic answering off",
+    turnOn: "Turn automatic answering on",
   },
 
   nav: {
     label: "Main",
     language: "Language",
-    tagline: "AI receptionist",
+    tagline: "Phone reception",
     dashboard: "Dashboard",
     call: "Call",
     demo: "Live demo",
@@ -59,10 +59,10 @@ const en = {
 
   dashboard: {
     title: "Reception dashboard",
-    intro: "Everything the AI receptionist handled, live. Test data only.",
+    intro: "Every call and request at a glance, live. Test data only.",
     eyebrow: "Göttingen",
     live: "Live",
-    aiOff: "AI off",
+    aiOff: "Paused",
   },
 
   stats: {
@@ -126,7 +126,7 @@ const en = {
   },
 
   meter: {
-    title: "Free Retell credit",
+    title: "Free test minutes",
     // ~60 minutes: the $10 signup credit at ~$0.13/min, minus text tests.
     totalMinutes: 60,
     warnAt: 45,
@@ -148,9 +148,9 @@ const de: Copy = {
   receptionPhoneDisplay: "+49 551 900 90",
 
   home: {
-    title: "Hotel Rennschuh: Prototyp KI-Rezeption",
+    title: "Hotel Rennschuh: Prototyp Telefonrezeption",
     intro:
-      "Rufen Sie das Hotel direkt im Browser an und sprechen Sie mit dem KI-Assistenten auf Deutsch oder Englisch.",
+      "Rufen Sie das Hotel direkt im Browser an, auf Deutsch oder Englisch.",
     location: "Rezeption · Göttingen",
   },
 
@@ -162,34 +162,34 @@ const de: Copy = {
     connecting: "Verbinde…",
     live: "Verbunden",
     ended: "Anruf beendet",
-    aiNote: "Sie sprechen mit einem KI-Assistenten. Test-Prototyp.",
+    aiNote: "Testversion.",
     speakerTip: "Tipp: Lautstärke erhöhen oder Lautsprecher nutzen.",
     languages: "Deutsch · English",
     micBlocked:
       "Der Mikrofonzugriff ist blockiert. Erlauben Sie das Mikrofon für diese Seite in den Browser-Einstellungen (Schloss- oder Einstellungssymbol neben der Adresse) und rufen Sie erneut an.",
     noMic: "Kein Mikrofon gefunden. Schließen Sie ein Mikrofon oder Headset an und rufen Sie erneut an.",
-    notConfigured: "Anrufe sind noch nicht eingerichtet: Retell Public Key oder Agent-ID fehlt.",
+    notConfigured: "Anrufe sind noch nicht eingerichtet.",
     failed:
       "Der Anruf konnte nicht verbunden werden. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
     aiOff: "Rezeption",
     callReception: "Rezeption anrufen",
-    aiOffNote: "Die KI-Rezeption ist gerade ausgeschaltet. Ihr Anruf geht direkt an die Rezeption.",
+    aiOffNote: "Ihr Anruf geht direkt an die Rezeption.",
   },
 
   agent: {
-    title: "KI-Rezeption",
+    title: "Automatische Annahme",
     on: "An",
     off: "Aus",
-    onHint: "Die KI nimmt alle Anrufe an.",
+    onHint: "Jeder Anruf wird angenommen und für Sie notiert.",
     offHint: "Alle Anrufe gehen an die Rezeption:",
-    turnOff: "KI-Rezeption ausschalten",
-    turnOn: "KI-Rezeption einschalten",
+    turnOff: "Automatische Annahme ausschalten",
+    turnOn: "Automatische Annahme einschalten",
   },
 
   nav: {
     label: "Hauptmenü",
     language: "Sprache",
-    tagline: "KI-Rezeption",
+    tagline: "Telefonrezeption",
     dashboard: "Übersicht",
     call: "Anrufen",
     demo: "Live-Demo",
@@ -197,10 +197,10 @@ const de: Copy = {
 
   dashboard: {
     title: "Rezeptions-Übersicht",
-    intro: "Alles, was die KI-Rezeption bearbeitet hat, live. Nur Testdaten.",
+    intro: "Alle Anrufe und Anfragen auf einen Blick, live. Nur Testdaten.",
     eyebrow: "Göttingen",
     live: "Live",
-    aiOff: "KI aus",
+    aiOff: "Pausiert",
   },
 
   stats: {
@@ -264,7 +264,7 @@ const de: Copy = {
   },
 
   meter: {
-    title: "Freies Retell-Guthaben",
+    title: "Kostenlose Testminuten",
     totalMinutes: 60,
     warnAt: 45,
     used: (used: number, total: number) => `${used} von ~${total} freien Minuten genutzt`,
