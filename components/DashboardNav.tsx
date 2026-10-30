@@ -47,9 +47,6 @@ export function DashboardNav() {
                         : "text-foreground hover:bg-muted"
                     }`}
                   >
-                    <span aria-hidden className={active ? "text-primary-foreground/70" : "text-muted-foreground"}>
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
                     {label}
                   </Link>
                 </li>

@@ -1,6 +1,7 @@
 import { AgentToggle } from "@/components/AgentToggle";
 import { CallsList } from "@/components/CallsList";
 import { DashboardNav } from "@/components/DashboardNav";
+import { LiveStatus } from "@/components/LiveStatus";
 import { MinutesMeter } from "@/components/MinutesMeter";
 import { RequestsBoard } from "@/components/RequestsBoard";
 import { StatsBar } from "@/components/StatsBar";
@@ -18,10 +19,7 @@ export default function DashboardPage() {
             <span aria-hidden>/</span>
             <span>{copy.dashboard.eyebrow}</span>
             <span aria-hidden>/</span>
-            <span className="inline-flex items-center gap-1.5 font-semibold text-primary">
-              <span aria-hidden className="animate-lamp size-2 bg-primary" />
-              {copy.dashboard.live}
-            </span>
+            <LiveStatus />
           </p>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
             {copy.dashboard.title}

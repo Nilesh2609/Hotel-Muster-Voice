@@ -16,11 +16,9 @@ export default function DemoPage() {
             <p className="text-muted-foreground">{copy.demo.intro}</p>
           </header>
           <ol className="border-t border-foreground">
-            {copy.demo.steps.map((step, i) => (
+            {copy.demo.steps.map((step) => (
               <li key={step} className="flex items-baseline gap-4 border-b border-border py-3 text-sm">
-                <span aria-hidden className="font-mono text-xs font-semibold text-primary">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
+                <span aria-hidden className="size-2 shrink-0 translate-y-[-1px] bg-primary" />
                 <span>{step}</span>
               </li>
             ))}

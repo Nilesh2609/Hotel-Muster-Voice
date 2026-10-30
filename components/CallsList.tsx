@@ -15,7 +15,6 @@ export function CallsList() {
   return (
     <section aria-labelledby="calls-title" className="border border-foreground bg-card">
       <h2 id="calls-title" className="label-mono border-b border-foreground px-4 py-2 font-semibold">
-        <span aria-hidden className="text-muted-foreground">07 / </span>
         {c.title}
       </h2>
       {calls === undefined ? (

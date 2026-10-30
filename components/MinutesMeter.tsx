@@ -19,7 +19,6 @@ export function MinutesMeter() {
     <section aria-labelledby="meter-title" className="border border-foreground bg-card">
       <div className="label-mono flex items-center justify-between gap-3 border-b border-foreground px-4 py-2">
         <h2 id="meter-title" className="font-semibold">
-          <span aria-hidden className="text-muted-foreground">06 / </span>
           {m.title}
         </h2>
         <span className="text-muted-foreground">{m.calls(usage?.calls ?? 0)}</span>

@@ -38,7 +38,6 @@ export function StatsBar() {
           } ${i >= 2 ? "border-t sm:border-t-0" : ""} ${i === 2 ? "sm:border-l" : ""}`}
         >
           <dt className="label-mono text-muted-foreground">
-            <span aria-hidden>{String(i + 1).padStart(2, "0")} / </span>
             {label}
           </dt>
           <dd

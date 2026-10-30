@@ -60,6 +60,7 @@ export const copy = {
     intro: "Everything the AI receptionist handled, live. Test data only.",
     eyebrow: "Göttingen",
     live: "Live",
+    aiOff: "AI off",
   },
 
   stats: {

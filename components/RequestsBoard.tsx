@@ -20,7 +20,6 @@ export function RequestsBoard() {
     <section aria-labelledby="board-title" className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-foreground pb-3">
         <h2 id="board-title" className="flex items-baseline gap-3 text-2xl font-bold tracking-tight">
-          <span aria-hidden className="label-mono text-muted-foreground">05</span>
           {copy.board.title}
           {requests !== undefined && (
             <span className="font-mono text-base font-normal tabular-nums text-muted-foreground">
