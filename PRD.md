@@ -1,9 +1,9 @@
-# PRD: Rennschuh Voice (AI phone receptionist prototype)
+# PRD: Muster Voice (AI phone receptionist prototype)
 
 | | |
 |---|---|
 | Product | Inbound AI phone receptionist, prototype |
-| Client | Hotel Rennschuh, Göttingen |
+| Client | Hotel Muster, Musterstadt |
 | Owner / builder | Nilesh (Niles Creative) |
 | Status | Approved for build · v1.0 · 23 Oct 2026 |
 | Deadline | Demo to the hotel owner, **Mon 23 Nov 2026** |
@@ -137,7 +137,7 @@ Priority: **P0** = must work in the demo · **P1** = should work, cut if time ru
 | W2 | P0 | Data store | Tables and indexes per CLAUDE.md §5. Same `dedupeKey` twice → one row, same reference. Wrong server secret → nothing written. `clearTestData` empties both tables. | 2 |
 | W3 | P0 | `create_request` endpoint | Rejects unsigned requests (401, nothing stored). Validates required fields per type, real dates, departure after arrival, phone format. Returns exactly one of the three JSON shapes (section 8.1) with HTTP 200 in < 3 s. Retries never create duplicates. | 3 |
 | W4 | P1 | Call log | Webhook verifies the signature; stores start, end, duration, end reason, transcript, summary per call ID; unknown events ignored (204). | 4 |
-| W5 | P0 | Web call page `/` | "Call Hotel Rennschuh" button starts a call after mic permission; live timer; "End call" resets the UI; no double calls; blocked-mic help text; note that the caller speaks with an AI. Works on laptop Chrome and Android Chrome. Only the public key and agent ID reach the browser. | 5 |
+| W5 | P0 | Web call page `/` | "Call Hotel Muster" button starts a call after mic permission; live timer; "End call" resets the UI; no double calls; blocked-mic help text; note that the caller speaks with an AI. Works on laptop Chrome and Android Chrome. Only the public key and agent ID reach the browser. | 5 |
 | W6 | P0 | Requests board `/requests` | Cards update in real time (no refresh). Each card: German type label, "Dringend" badge with icon, reference, name, phone as `tel:` link, type-specific fields (dates as `dd.MM.yyyy` with weekday), summary, created time, DE/EN tag. Tabs New / Done / All; mark done / reopen. New card highlighted for 3 s. Empty state. | 6 |
 | W7 | P1 | Minutes meter | "X of ~60 free minutes used" with progress bar and call count; warning style above 45 min; recent calls list (time, duration, summary). | 6 |
 | W8 | P0 | Demo view `/demo` | Desktop: call on the left, board on the right; mobile: stacked. A confirmed request appears on the right within 3 s during a live call. | 6 |

@@ -1,6 +1,6 @@
-# Rennschuh Voice: build plan (prototype, €0)
+# Muster Voice: build plan (prototype, €0)
 
-Hotel Rennschuh · inbound AI phone receptionist · demo to owner Mon 23 Nov 2026 · built by Nilesh
+Hotel Muster · inbound AI phone receptionist · demo to owner Mon 23 Nov 2026 · built by Nilesh
 Stack: Retell AI (voice) · Next.js · Tailwind · shadcn/ui · Convex · Vercel Hobby
 
 ---
@@ -57,14 +57,14 @@ Check the remaining credit in Retell after every session. **At $3 left, stop tes
 Labels in the dashboard may differ slightly. Do the steps in this order.
 
 1. **Sign up** at retellai.com with your email. Don't add a card. Check the $10 credit is there.
-2. **Create agent** → single-prompt agent. Name: `Rennschuh Rezeption (DE/EN)`.
+2. **Create agent** → single-prompt agent. Name: `Muster Rezeption (DE/EN)`.
 3. **Language:** Multilingual (`multi`). The language setting controls speech recognition; the prompt below decides which language the agent answers in.
 4. **Voice:** pick a natural German voice that also sounds fine in English. Listen to the previews (free). Prefer a standard-priced voice.
 5. **LLM:** a fast, low-cost model. Check the cost per minute the dashboard shows and aim for ≤ $0.10/min in total.
 6. **Speech recognition:** if there's an "optimize for accuracy" option, turn it on (better for German names and numbers).
 7. **Agent speaks first** → paste the welcome message below.
 8. **Prompt** → paste the German system prompt below.
-9. **Knowledge base** → create "Hotel Rennschuh FAQ" from the template below and attach it to the agent.
+9. **Knowledge base** → create "Hotel Muster FAQ" from the template below and attach it to the agent.
 10. **Tools** → add **End Call** (name it `end_call`). Add `create_request` **after Task 3** is deployed (config below).
 11. **Webhook URL** → after Task 4: `https://<your-app>.vercel.app/api/retell/webhook`.
 12. **Data storage:** if you can choose, keep transcripts but not audio recordings.
@@ -81,13 +81,13 @@ Labels in the dashboard may differ slightly. Do the steps in this order.
 
 ### Welcome message
 ```
-Hotel Rennschuh, guten Tag! Sie sprechen mit dem KI-Assistenten des Hotels. Wie kann ich Ihnen helfen? You can also speak English with me.
+Hotel Muster, guten Tag! Sie sprechen mit dem KI-Assistenten des Hotels. Wie kann ich Ihnen helfen? You can also speak English with me.
 ```
 
 ### System prompt: German (paste this into the agent)
 ```
 # Rolle
-Du bist der KI-Telefonassistent von Hotel Rennschuh in Göttingen. Du beantwortest häufige Fragen und nimmst Anfragen auf, die das Rezeptionsteam danach bearbeitet.
+Du bist der KI-Telefonassistent von Hotel Muster in Musterstadt. Du beantwortest häufige Fragen und nimmst Anfragen auf, die das Rezeptionsteam danach bearbeitet.
 
 # Umgebung
 - Du führst ein Telefongespräch. Der Anrufer hört dich nur, er sieht nichts.
@@ -141,7 +141,7 @@ Danach kurz zusammenfassen, fragen „Kann ich sonst noch etwas für Sie tun?", 
 ### System prompt: English (reference copy; use it only for a separate English agent if mixing languages proves unstable)
 ```
 # Role
-You are the AI phone assistant for Hotel Rennschuh in Göttingen, Germany. You answer common questions and take requests that the reception team handles afterwards.
+You are the AI phone assistant for Hotel Muster in Musterstadt, Germany. You answer common questions and take requests that the reception team handles afterwards.
 
 # Environment
 - This is a phone call. The caller can only hear you.
@@ -194,8 +194,8 @@ Then summarise briefly, ask "Is there anything else I can help you with?", say g
 
 ### Knowledge base template (fill in from what you know, verify with the manager)
 ```
-HOTEL RENNSCHUH – WISSENSDATENBANK (Stand: [Datum])
-Adresse und Anfahrt (Bahnhof Göttingen, Auto):
+HOTEL MUSTER – WISSENSDATENBANK (Stand: [Datum])
+Adresse und Anfahrt (Bahnhof Musterstadt, Auto):
 Rezeption besetzt (Tage, Uhrzeiten):
 Check-in / Check-out, früher Check-in, später Check-out:
 Zimmerarten (nur Namen; Preise nur, wenn freigegeben):
@@ -371,7 +371,7 @@ Do:
   end with `await call.end()`.
 - components/CallButton.tsx (client component), the only file that imports the SDK:
   - States: idle → connecting → live → ended / error. Always reset the UI in onEnd.
-  - Big primary button "Call Hotel Rennschuh" (min 56px tall), and "End call" while live.
+  - Big primary button "Call Hotel Muster" (min 56px tall), and "End call" while live.
   - Live timer (mm:ss).
   - Ignore clicks while connecting or live (no double calls).
   - Microphone blocked or no mic → plain-language message on how to allow it.

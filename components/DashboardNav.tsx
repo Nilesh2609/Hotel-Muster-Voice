@@ -22,7 +22,7 @@ export function DashboardNav() {
   const pathname = usePathname();
   return (
     <header className="sticky top-0 z-20 border-b border-foreground bg-background">
-      {/* Maroon band: the one brand colour, as on rennschuh.de. */}
+      {/* Maroon band: the one brand colour. */}
       <div aria-hidden className="h-1.5 bg-primary" />
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-2 gap-y-2 px-4 py-2">
         <Link
@@ -33,7 +33,7 @@ export function DashboardNav() {
             aria-hidden
             className="grid size-10 place-items-center bg-primary text-sm font-bold tracking-tight text-primary-foreground"
           >
-            HR
+            HM
           </span>
           <span className="flex flex-col leading-tight">
             <span className="text-base font-bold tracking-tight">{copy.hotelName}</span>

@@ -17,7 +17,7 @@ export default function CallPage() {
               aria-hidden
               className="grid size-14 shrink-0 place-items-center bg-primary text-xl font-bold tracking-tight text-primary-foreground"
             >
-              HR
+              HM
             </span>
           </div>
           <h1 className="text-6xl font-bold leading-[0.9] tracking-tighter">{copy.hotelName}</h1>

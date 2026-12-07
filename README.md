@@ -1,6 +1,6 @@
-# Rennschuh Voice
+# Muster Voice
 
-Prototype of an inbound AI phone receptionist for Hotel Rennschuh (Göttingen): browser web calls via Retell AI, requests saved to Convex, live staff board.
+Prototype of an inbound AI phone receptionist for Hotel Muster (Musterstadt): browser web calls via Retell AI, requests saved to Convex, live staff board.
 
 See `CLAUDE.md` (how we build), `PRD.md` (what we build) and `voice-agent-build-plan.md` (Retell setup, test and demo scripts).
 
