@@ -1,14 +1,13 @@
-HOTEL RENNSCHUH – WISSENSDATENBANK (Stand: 26.10.2026, Quelle: rennschuh.de – vor der Demo mit der Hotelleitung prüfen)
+HOTEL MUSTER – WISSENSDATENBANK (fiktives Beispielhotel, alle Angaben und Preise sind Beispiele)
 
 ALLGEMEIN
-- Hotel Rennschuh, familiengeführt seit 1972, Nichtraucherhotel.
-- Adresse: Kasseler Landstraße 93, 37081 Göttingen.
-- Telefon: +49 551 900 90. E-Mail: hotel@rennschuh.de.
-- Lage: nahe Autobahn A7 und ICE-Bahnhof Göttingen. Die Innenstadt ist ca. 3 km entfernt.
+- Hotel Muster, familiengeführtes Business-Hotel, Nichtraucherhotel.
+- Adresse: Musterstraße 1, 12345 Musterstadt.
+- Telefon: +49 000 123456-0. E-Mail: info@hotel-muster.example.
+- Lage: nahe Autobahn und Hauptbahnhof Musterstadt. Die Innenstadt ist ca. 3 km entfernt.
 
 REZEPTION
-- Montag: 6:30 bis 1:00 Uhr.
-- Dienstag bis Freitag: 6:30 bis 0:00 Uhr.
+- Montag bis Freitag: 6:30 bis 0:00 Uhr.
 - Samstag, Sonntag und Feiertage: 7:00 bis 0:00 Uhr.
 - Nachts ist ein Nachtportier telefonisch und über die Klingel am Haupteingang erreichbar.
 
@@ -18,9 +17,9 @@ CHECK-IN UND CHECK-OUT
 - Früherer Abreise als gebucht: eventuell fällt eine Gebühr an; Details klärt die Rezeption.
 
 ANREISE
-- Mit dem Auto: A7, Ausfahrt 73, dann stadteinwärts nach ca. 1000 m auf der rechten Seite (nach McDonald's und der Shell-Tankstelle).
-- Vom Bahnhof/ZOB: Bushaltestelle A, Linie 62 bis „Harzstraße“ (450 m zu Fuß). Oder Haltestelle K mit Linie 120, 121 oder 122, bzw. Haltestelle A mit Linie 61, bis „Rehbachstraße“ (200 m zu Fuß).
-- Aus der Innenstadt: ab „Weender Straße West“ oder „Markt“ mit Linie 32 Richtung Kauf Park bis „Siekweg“ (430 m zu Fuß) oder Linie 31 bis „Krugstraße“ (550 m zu Fuß).
+- Mit dem Auto: Autobahnausfahrt Musterstadt, dann Richtung Zentrum, nach ca. 1 km auf der rechten Seite.
+- Vom Hauptbahnhof: Stadtbus Linie 1 bis „Musterstraße“ (300 m zu Fuß).
+- Aus der Innenstadt: ab „Marktplatz“ mit Linie 2 bis „Musterstraße“ (300 m zu Fuß).
 
 PARKEN UND FAHRRAD
 - Kostenlose Parkplätze für PKW, Busse und LKW direkt am Hotel. Für PKW keine Reservierung nötig, für Busse und LKW ist eine Reservierung erforderlich.
@@ -37,11 +36,11 @@ FRÜHSTÜCK
 - Frühstücksbuffet: Montag bis Freitag 6:30 bis 10:00 Uhr; Samstag, Sonntag und Feiertage 7:00 bis 11:00 Uhr.
 - Brötchen und Brot, Wurst, Käse und vegetarische Alternativen, Joghurt, Müsli, Obst, Rührei und gekochte Eier, Aufstriche, regionale Säfte, Kaffee- und Teespezialitäten.
 - Laktose- oder glutenfreie Produkte auf Nachfrage beim Servicepersonal.
-- Externe Gäste: nach Verfügbarkeit und mit Vorreservierung, 9,50 € pro Person (Anmeldung an der Rezeption).
+- Externe Gäste: nach Verfügbarkeit und mit Vorreservierung, 12 € pro Person (Anmeldung an der Rezeption).
 - Buchung ohne Frühstück: bei Direktbuchung per E-Mail oder Telefon ist ein individuelles Angebot möglich.
 
 RESTAURANT UND BAR
-- Gasthaus Rennschuh (Hotelrestaurant, traditionelle deutsche Küche, regional und saisonal): Dienstag bis Samstag ab 17:30 Uhr. Sonntag, Montag und Feiertage geschlossen (Gruppen auf Anfrage).
+- Gasthaus Muster (Hotelrestaurant, traditionelle deutsche Küche, regional und saisonal): Dienstag bis Samstag ab 17:30 Uhr. Sonntag, Montag und Feiertage geschlossen (Gruppen auf Anfrage).
 - Hotelbar: täglich 11:00 bis 0:00 Uhr.
 - Tischreservierungen nimmt der Assistent nicht auf; stattdessen Rückruf anbieten.
 
@@ -51,13 +50,13 @@ POOL, INFRAROTKABINE, SAUNA
 - Finnische Sauna: 7:00 bis 22:00 Uhr, nur mit Voranmeldung mindestens eine Stunde vorher, gegen eine geringe Gebühr.
 
 HAUSTIERE
-- Hunde sind willkommen, bitte vorab anmelden. 8,00 € pro Hund und Nacht für die zusätzliche Reinigung.
+- Hunde sind willkommen, bitte vorab anmelden. 10 € pro Hund und Nacht für die zusätzliche Reinigung.
 
 WLAN
 - Kostenloses WLAN im ganzen Hotel.
 
 BARRIEREFREIHEIT
-- Hotel und Zimmer sind leider nicht barrierefrei. Im Hauptgebäude gibt es einen Fahrstuhl, der aber nur über mindestens sechs Stufen erreichbar ist. Bei besonderen Anforderungen Rückruf anbieten.
+- Hotel und Zimmer sind leider nicht barrierefrei. Im Hauptgebäude gibt es einen Fahrstuhl, der aber nur über einige Stufen erreichbar ist. Bei besonderen Anforderungen Rückruf anbieten.
 
 ZAHLUNG
 - EC-Karte und alle gängigen Kreditkarten. Zahlungsdaten nimmt der Assistent nie am Telefon auf.
@@ -68,10 +67,10 @@ STORNIERUNG
 - Stornierungen müssen schriftlich oder über das jeweilige Buchungsportal erfolgen. Der Assistent nimmt eine Storno-Anfrage auf; das Team bestätigt sie.
 
 TAGEN UND FEIERN
-- Helle, flexible Räume von 27 bis 125 m² für Seminare und Feiern. Details und Angebote nur per Rückruf.
+- Helle, flexible Räume von ca. 30 bis 120 m² für Seminare und Feiern. Details und Angebote nur per Rückruf.
 
 UMGEBUNG
-- Supermärkte, Restaurants und Cafés zu Fuß erreichbar. Ausflugsziele: Altstadt Göttingen, Harz, Weserbergland. Persönliche Tipps gibt die Rezeption.
+- Supermärkte, Restaurants und Cafés zu Fuß erreichbar. Ausflugsziele: Altstadt Musterstadt, das nahe Mittelgebirge, kleine Fachwerkstädte. Persönliche Tipps gibt die Rezeption.
 
 AKTUELLE EVENTS
 - Keine Angaben.

@@ -4,21 +4,21 @@
 const en = {
   // BCP 47 locale for weekday names in formatted dates.
   locale: "en-GB",
-  appName: "Rennschuh Voice",
-  hotelName: "Hotel Rennschuh",
-  // The hotel's normal reception line (rennschuh.de). Used when automatic answering is off.
-  receptionPhone: "+4955190090",
-  receptionPhoneDisplay: "+49 551 900 90",
+  appName: "Muster Voice",
+  hotelName: "Hotel Muster",
+  // The hotel's normal reception line (sample number). Used when automatic answering is off.
+  receptionPhone: "+490001234560",
+  receptionPhoneDisplay: "+49 000 123456-0",
 
   home: {
-    title: "Hotel Rennschuh: phone reception prototype",
+    title: "Hotel Muster: phone reception prototype",
     intro:
       "Call the hotel straight from your browser, in German or English.",
-    location: "Reception · Göttingen",
+    location: "Reception · Musterstadt",
   },
 
   call: {
-    start: "Call Hotel Rennschuh",
+    start: "Call Hotel Muster",
     end: "End call",
     again: "Call again",
     idle: "Tap to call",
@@ -141,20 +141,20 @@ export type Lang = "de" | "en";
 
 const de: Copy = {
   locale: "de-DE",
-  appName: "Rennschuh Voice",
-  hotelName: "Hotel Rennschuh",
-  receptionPhone: "+4955190090",
-  receptionPhoneDisplay: "+49 551 900 90",
+  appName: "Muster Voice",
+  hotelName: "Hotel Muster",
+  receptionPhone: "+490001234560",
+  receptionPhoneDisplay: "+49 000 123456-0",
 
   home: {
-    title: "Hotel Rennschuh: Prototyp Telefonrezeption",
+    title: "Hotel Muster: Prototyp Telefonrezeption",
     intro:
       "Rufen Sie das Hotel direkt im Browser an, auf Deutsch oder Englisch.",
-    location: "Rezeption · Göttingen",
+    location: "Rezeption · Musterstadt",
   },
 
   call: {
-    start: "Hotel Rennschuh anrufen",
+    start: "Hotel Muster anrufen",
     end: "Auflegen",
     again: "Erneut anrufen",
     idle: "Zum Anrufen tippen",

@@ -5,8 +5,8 @@ import { copies, defaultLang, type Copy, type Lang } from "@/lib/copy";
 
 // The viewer's UI language, remembered in this browser only (a per-viewer preference,
 // not shared data). Pages prerender in German; a saved "en" applies right after load.
-const STORAGE_KEY = "rennschuh-lang";
-const CHANGE_EVENT = "rennschuh-lang-change";
+const STORAGE_KEY = "muster-lang";
+const CHANGE_EVENT = "muster-lang-change";
 let unsavedLang: Lang | null = null; // used when the browser blocks storage
 
 function readLang(): Lang {

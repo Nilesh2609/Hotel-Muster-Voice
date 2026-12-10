@@ -55,7 +55,7 @@ body {
 
 :root {
   /* Utilitarian: ink on paper, hairline rules, square corners. One accent: the
-     rennschuh.de maroon #720B03. Slate #535862 is the website's text colour. */
+     brand maroon #720B03. Slate #535862 is the website's text colour. */
   --background: #f3f2ee;
   --foreground: #141414;
   --card: #fbfbf9;

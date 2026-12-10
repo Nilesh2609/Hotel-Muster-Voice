@@ -1,4 +1,4 @@
-# CLAUDE.md: Rennschuh Voice (AI phone receptionist prototype)
+# CLAUDE.md: Muster Voice (AI phone receptionist prototype)
 
 This file is the source of truth for **how** we build. `PRD.md` is the source of truth for **what** we build (features, acceptance criteria). Read both fully before doing anything.
 When a task is done, update the **Roadmap** checkboxes at the bottom.
@@ -7,7 +7,7 @@ When a task is done, update the **Roadmap** checkboxes at the bottom.
 
 ## 1. What we're building
 
-A **prototype** of an inbound AI phone receptionist for Hotel Rennschuh (Göttingen). It will be demoed to the owner on **Mon 23 Nov 2026**.
+A **prototype** of an inbound AI phone receptionist for Hotel Muster (Musterstadt). It will be demoed to the owner on **Mon 23 Nov 2026**.
 
 - The voice agent itself runs on **Retell AI** and is configured in the Retell dashboard, **not in this code**.
 - Callers talk to it through a **web call in the browser** (no phone number).
@@ -144,7 +144,7 @@ settings: {                    // one row; no row = AI on
 | Route | Who | Purpose |
 |---|---|---|
 | `/` | owner | Dashboard: stats, live requests board (New/Done/All), minutes meter, recent calls |
-| `/call` | demo | "Call Hotel Rennschuh" web call (phone demo) |
+| `/call` | demo | "Call Hotel Muster" web call (phone demo) |
 | `/demo` | demo | Call button + live requests side by side (desktop), stacked (mobile) |
 | `/requests` | n/a | Redirects to `/` |
 | `/api/retell/function` | Retell only | `create_request` custom function |
@@ -233,8 +233,8 @@ lib/
 4. **Stop and ask me to run `npx convex dev`** in a separate terminal. Wait until I confirm.
 5. Create `components/ConvexClientProvider.tsx`, wrap `app/layout.tsx` with it, add `<Toaster />`.
 6. Create `lib/copy.ts` (all UI strings, English for now) and `lib/time.ts` (Berlin formatting helpers: date with weekday, `HH:mm`, duration `3m 12s`).
-7. Placeholder pages: `/` ("Hotel Rennschuh: AI receptionist prototype"), `/demo`, `/requests`. Mobile-first container.
-8. Metadata: title "Rennschuh Voice", mobile viewport.
+7. Placeholder pages: `/` ("Hotel Muster: AI receptionist prototype"), `/demo`, `/requests`. Mobile-first container.
+8. Metadata: title "Muster Voice", mobile viewport.
 9. Make sure `.env.local` is in `.gitignore`.
 10. `README.md`: what it is (1 line), local setup (`npm install`, `npx convex dev`, `npm run dev`), env vars table from section 8, Vercel build command `npx convex deploy --cmd 'npm run build'`.
 11. `git init`, first commit: `chore: initialize Next.js + Tailwind + shadcn + Convex`.
@@ -273,13 +273,13 @@ lib/
 - 2026-10-26: Task 3 code done and tested (production build, Retell-signed requests, stand-in Convex). Phone numbers starting with a single `0` are treated as German (`+49`). No `runtime` export in routes: Cache Components only allows the default Node runtime. Still to do: connect `create_request` in the Retell agent once the agent is set up.
 - 2026-10-26: First Retell text test returned 401: `RETELL_API_KEY` in Vercel must be the Retell API key with the **webhook** badge (Retell signs function calls and webhooks with that key).
 - 2026-10-26: Task 3 verified end to end: Retell text test saved a request (R-2485) through Vercel into Convex. The second 401 was a misnamed Vercel variable (`Retell_API_Key`); env var names are case-sensitive and must match section 8 exactly.
-- 2026-10-26: Retell agent "Rennschuh Rezeption" set up, text-tested (AI disclosure, check-in/parking, no price, English switch, save) and published as v1. Knowledge base drafted from rennschuh.de (`knowledge-base.md`, no room prices); verify with the manager before the demo.
-- 2026-10-26: Task 5 call page built (`components/CallButton.tsx`, RetellClient v3). Retell public key allows only `rennschuh-voice.vercel.app`; "Abuse Prevention" (reCAPTCHA) must stay off because the page sends no reCAPTCHA token. Phone demo = this page on a smartphone browser (decided over a $2/month Retell number to keep €0).
+- 2026-10-26: Retell agent "Muster Rezeption" set up, text-tested (AI disclosure, check-in/parking, no price, English switch, save) and published as v1. Knowledge base in `knowledge-base.md` (fictional sample hotel, no room prices).
+- 2026-10-26: Task 5 call page built (`components/CallButton.tsx`, RetellClient v3). Retell public key allows only `muster-voice.vercel.app`; "Abuse Prevention" (reCAPTCHA) must stay off because the page sends no reCAPTCHA token. Phone demo = this page on a smartphone browser (decided over a $2/month Retell number to keep €0).
 - 2026-10-26: Tasks 4 and 5 verified live: a web call from Nilesh's phone reached the agent and the call was logged in Convex `calls` via the webhook.
 - 2026-10-26: At Nilesh's request `/` became an owner dashboard (monitor + mark requests done/reopen); the call page moved to `/call`. Still no login (test data only); staff login is a pilot prerequisite.
 - 2026-10-30: Visual redesign for the demo: warm hotel palette (ivory, forest green, brass) in `app/globals.css`, Fraunces serif for headings (via `next/font`, no new dependency), round pulsing call button, request cards with type icon + accent strip (type always written out too). No behaviour or data changes.
-- 2026-10-30: Palette switched to the rennschuh.de brand colours (maroon `#720B03`, brick `#8F3D35`, rose tint `#FFF5F3`, slate text `#535862`), with a maroon header bar like the website. The call button stays green (start) / red (hang up) because callers recognise those everywhere.
-- 2026-10-30: Nilesh chose a **utilitarian** style over the rounded look: square corners, ink-on-paper (`#141414` on `#F3F2EE`), hairline rules, Geist + Geist Mono (Fraunces removed), numbered mono labels, big bold numbers, segmented credit gauge. Maroon `#720B03` from rennschuh.de is the only accent (header band, HR block, call button, urgent, live lamp). Call button is a maroon slab; hang-up is black.
-- 2026-10-30: Dashboard sizes reduced (title, stat numbers). Added an owner switch "AI receptionist: On/Off" (`components/AgentToggle.tsx`, Convex `settings`). Off = `/call` and `/demo` show a normal phone link to reception (`+49 551 900 90`, from rennschuh.de, in `lib/copy.ts`) instead of the AI web call; a call already running is not cut. This is a redirect link, not a Retell call transfer (still out of scope).
+- 2026-10-30: Palette switched to one set of brand colours (maroon `#720B03`, brick `#8F3D35`, rose tint `#FFF5F3`, slate text `#535862`), with a maroon header bar. The call button stays green (start) / red (hang up) because callers recognise those everywhere.
+- 2026-10-30: Nilesh chose a **utilitarian** style over the rounded look: square corners, ink-on-paper (`#141414` on `#F3F2EE`), hairline rules, Geist + Geist Mono (Fraunces removed), numbered mono labels, big bold numbers, segmented credit gauge. Maroon `#720B03` is the only accent (header band, HM block, call button, urgent, live lamp). Call button is a maroon slab; hang-up is black.
+- 2026-10-30: Dashboard sizes reduced (title, stat numbers). Added an owner switch "AI receptionist: On/Off" (`components/AgentToggle.tsx`, Convex `settings`). Off = `/call` and `/demo` show a normal phone link to reception (`+49 000 123456-0`, sample number in `lib/copy.ts`) instead of the AI web call; a call already running is not cut. This is a redirect link, not a Retell call transfer (still out of scope).
 - 2026-10-30: UI copy switched to German by default with a DE/EN switch in the menu (`components/LanguageProvider.tsx`, no i18n library). The choice is a per-browser preference in localStorage, not shared data; pages prerender in German. In English mode request types are English too (data like the summary stays as the agent wrote it). Dates show weekday names in the chosen language.
 - 2026-10-30: At Nilesh's request the UI copy no longer mentions AI or Retell; it is framed as a reception service ("Telefonrezeption", "Automatische Annahme", "Kostenlose Testminuten"). Wording only, no new content. The voice agent's own spoken disclosure at the start of each call stays in the Retell prompt (EU AI Act Art. 50 requires callers to be told they are talking to an AI).
